@@ -1,0 +1,12 @@
+diff --git a/src/driver.cpp b/src/driver.cpp
+--- a/src/driver.cpp
++++ b/src/driver.cpp
+@@ -2,6 +2,8 @@
+ // Copyright © 2021 Billy Laws
+ 
+ #include <string>
++#include <cerrno>
++#include <cstdlib>
+ #include <string_view>
+ #include <sys/stat.h>
+ #include <sys/ioctl.h>
