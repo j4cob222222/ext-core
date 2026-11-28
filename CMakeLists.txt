@@ -533,6 +533,9 @@ endif()
 
 message(STATUS "Platform Libraries: ${PLATFORM_LIBRARIES}")
 
+# fmt: common, core, dynarmic and shader_recompiler link it
+AddJsonPackage(fmt)
+
 add_subdirectory(externals)
 
 # pass targets from externals
