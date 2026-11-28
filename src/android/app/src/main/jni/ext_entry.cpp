@@ -1,0 +1,224 @@
+// SPDX-FileCopyrightText: Copyright 2026 Lemon-Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+// The add-on's entry point: the launcher loads this library in a process of its own (System.load) and calls the functions below
+// (hernandez.kiwinative.kiwi.plugin.ExtNative). No Java class of this project is used: input goes to the always-assigned virtual
+// gamepad and the touch screen, the surface is the launcher's, and the title runs on this library's own threads.
+
+#include <atomic>
+#include <condition_variable>
+#include <mutex>
+#include <string>
+#include <thread>
+
+#include <android/native_window_jni.h>
+#include <jni.h>
+
+#include "common/fs/fs.h"
+#include "common/fs/path_util.h"
+#include "common/logging/log.h"
+#include "core/crypto/key_manager.h"
+#include "input_common/drivers/virtual_gamepad.h"
+#include "input_common/main.h"
+#include "jni/native.h"
+
+namespace {
+
+constexpr jint kAbiVersion = 1;
+constexpr jint kKey = 0;
+constexpr jint kAxis = 1;
+constexpr jint kTouch = 2;
+
+std::mutex g_mutex;
+std::condition_variable g_surface_cv;
+std::thread g_thread;
+bool g_stop = false;
+bool g_has_surface = false;
+std::atomic<bool> g_booted{false};
+
+// Sticks: Android's y grows downwards, the emulator's up.
+float g_stick[2][2]{};
+
+using Button = InputCommon::VirtualGamepad::VirtualButton;
+
+InputCommon::VirtualGamepad* Pad() {
+    return EmulationSession::GetInstance().GetInputSubsystem().GetVirtualGamepad();
+}
+
+bool MapKey(jint code, Button& out) {
+    switch (code) {
+    case 96: out = Button::ButtonB; return true;        // BUTTON_A (south) is the console's B
+    case 97: out = Button::ButtonA; return true;        // BUTTON_B (east) is the console's A
+    case 99: out = Button::ButtonY; return true;        // BUTTON_X (west)
+    case 100: out = Button::ButtonX; return true;       // BUTTON_Y (north)
+    case 102: out = Button::TriggerL; return true;      // BUTTON_L1
+    case 103: out = Button::TriggerR; return true;      // BUTTON_R1
+    case 104: out = Button::TriggerZL; return true;     // BUTTON_L2
+    case 105: out = Button::TriggerZR; return true;     // BUTTON_R2
+    case 106: out = Button::StickL; return true;        // BUTTON_THUMBL
+    case 107: out = Button::StickR; return true;        // BUTTON_THUMBR
+    case 108: out = Button::ButtonPlus; return true;    // BUTTON_START
+    case 109: out = Button::ButtonMinus; return true;   // BUTTON_SELECT
+    case 110: out = Button::ButtonHome; return true;    // BUTTON_MODE
+    case 19: out = Button::ButtonUp; return true;       // DPAD_UP
+    case 20: out = Button::ButtonDown; return true;     // DPAD_DOWN
+    case 21: out = Button::ButtonLeft; return true;     // DPAD_LEFT
+    case 22: out = Button::ButtonRight; return true;    // DPAD_RIGHT
+    default: return false;
+    }
+}
+
+void SetStick(int stick) {
+    Pad()->SetStickPosition(0, static_cast<InputCommon::VirtualGamepad::VirtualStick>(stick), g_stick[stick][0],
+                            -g_stick[stick][1]);
+}
+
+void Run(std::string path) {
+    {
+        std::unique_lock lock{g_mutex};
+        g_surface_cv.wait(lock, [] { return g_has_surface || g_stop; });
+        if (g_stop) {
+            return;
+        }
+    }
+    auto& session = EmulationSession::GetInstance();
+    const auto result = session.InitializeEmulation(path, 0, false);
+    if (result != Core::SystemResultStatus::Success) {
+        LOG_CRITICAL(Frontend, "the title did not start: {}", static_cast<int>(result));
+        session.ShutdownEmulation();
+        return;
+    }
+    session.RunEmulation();
+    session.ShutdownEmulation();
+}
+
+} // namespace
+
+extern "C" {
+
+JNIEXPORT jint JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_abiVersion(JNIEnv*, jclass) {
+    return kAbiVersion;
+}
+
+JNIEXPORT jboolean JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_boot(JNIEnv* env, jclass, jstring j_game,
+                                                                                jstring j_save, jstring j_data) {
+    if (g_booted.exchange(true)) {
+        return JNI_FALSE;
+    }
+    const auto text = [env](jstring s) {
+        const char* c = env->GetStringUTFChars(s, nullptr);
+        std::string out = c ? c : "";
+        if (c) {
+            env->ReleaseStringUTFChars(s, c);
+        }
+        return out;
+    };
+    const std::string game = text(j_game), save = text(j_save), data = text(j_data);
+    if (game.empty() || data.empty()) {
+        g_booted = false;
+        return JNI_FALSE;
+    }
+    // Its own folders: keys, configuration and the system files under data, the title's save under save.
+    Common::FS::SetAppDirectory(data);
+    Common::FS::SetEdenPath(Common::FS::EdenPath::NANDDir, std::filesystem::path{save} / "nand");
+    Common::FS::SetEdenPath(Common::FS::EdenPath::SDMCDir, std::filesystem::path{save} / "sdmc");
+    auto& session = EmulationSession::GetInstance();
+    session.System().Initialize();
+    session.InitializeSystem(false);
+    Core::Crypto::KeyManager::Instance().ReloadKeys();
+    {
+        std::scoped_lock lock{g_mutex};
+        g_stop = false;
+        g_has_surface = false;
+    }
+    g_thread = std::thread(Run, game);
+    return JNI_TRUE;
+}
+
+JNIEXPORT void JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_setSurface(JNIEnv* env, jclass, jobject surface,
+                                                                                  jint, jint) {
+    auto& session = EmulationSession::GetInstance();
+    if (surface == nullptr) {
+        if (auto* window = session.NativeWindow(); window) {
+            ANativeWindow_release(window);
+        }
+        session.SetNativeWindow(nullptr);
+        return;
+    }
+    session.SetNativeWindow(ANativeWindow_fromSurface(env, surface));
+    session.SurfaceChanged();
+    {
+        std::scoped_lock lock{g_mutex};
+        g_has_surface = true;
+    }
+    g_surface_cv.notify_all();
+}
+
+JNIEXPORT void JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_input(JNIEnv*, jclass, jint kind, jint, jint code,
+                                                                             jint value, jfloat x, jfloat y) {
+    auto& session = EmulationSession::GetInstance();
+    if (!session.IsRunning()) {
+        return;
+    }
+    if (kind == kKey) {
+        Button b;
+        if (MapKey(code, b)) {
+            Pad()->SetButtonState(0, b, value != 0);
+        }
+    } else if (kind == kAxis) {
+        switch (code) {
+        case 0: g_stick[0][0] = x; SetStick(0); break;    // AXIS_X
+        case 1: g_stick[0][1] = x; SetStick(0); break;    // AXIS_Y
+        case 11: g_stick[1][0] = x; SetStick(1); break;   // AXIS_Z
+        case 14: g_stick[1][1] = x; SetStick(1); break;   // AXIS_RZ
+        case 15:                                          // AXIS_HAT_X
+            Pad()->SetButtonState(0, Button::ButtonLeft, x < -0.5f);
+            Pad()->SetButtonState(0, Button::ButtonRight, x > 0.5f);
+            break;
+        case 16:                                          // AXIS_HAT_Y
+            Pad()->SetButtonState(0, Button::ButtonUp, x < -0.5f);
+            Pad()->SetButtonState(0, Button::ButtonDown, x > 0.5f);
+            break;
+        case 17:                                          // AXIS_LTRIGGER
+        case 23: Pad()->SetButtonState(0, Button::TriggerZL, x > 0.5f); break;   // AXIS_BRAKE
+        case 18:                                          // AXIS_RTRIGGER
+        case 22: Pad()->SetButtonState(0, Button::TriggerZR, x > 0.5f); break;   // AXIS_GAS
+        default: break;
+        }
+    } else if (kind == kTouch) {
+        auto& window = session.Window();
+        if (value == 0) {
+            window.OnTouchPressed(code, x, y);
+        } else if (value == 1) {
+            window.OnTouchReleased(code);
+        } else {
+            window.OnTouchMoved(code, x, y);
+        }
+    }
+}
+
+JNIEXPORT void JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_pause(JNIEnv*, jclass) {
+    EmulationSession::GetInstance().PauseEmulation();
+}
+
+JNIEXPORT void JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_resume(JNIEnv*, jclass) {
+    EmulationSession::GetInstance().UnPauseEmulation();
+}
+
+JNIEXPORT void JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_shutdown(JNIEnv*, jclass) {
+    {
+        std::scoped_lock lock{g_mutex};
+        g_stop = true;
+    }
+    g_surface_cv.notify_all();
+    auto& session = EmulationSession::GetInstance();
+    if (session.IsRunning()) {
+        session.HaltEmulation();
+    }
+    if (g_thread.joinable()) {
+        g_thread.join();
+    }
+    g_booted = false;
+}
+
+} // extern "C"

@@ -1,0 +1,106 @@
+# SPDX-FileCopyrightText: Copyright 2026 Lemon-Project
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: Release bundle
+
+# Builds the Android library, packs it with this commit's source into ext-<version>.knp (scripts/make_knp.sh) and, when asked, publishes it with index.json.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Bundle version, e.g. 0.1.0"
+        required: true
+      publish:
+        description: "Publish a GitHub release (and tag v<version>)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  NDK_VERSION: "28.2.13676358"
+  CMAKE_VERSION: "3.31.6"
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /usr/local/lib/android/sdk/ndk /usr/local/lib/android/sdk/emulator \
+            /usr/local/lib/android/sdk/system-images "$AGENT_TOOLSDIRECTORY" || true
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('src/android/**/*.gradle*', 'src/android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - uses: actions/cache@v4
+        with:
+          path: .cache/cpm
+          key: cpm-${{ runner.os }}-${{ hashFiles('cpmfile.json') }}
+          restore-keys: cpm-${{ runner.os }}-
+
+      - name: Host build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y glslang-tools ccache zip
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-${{ runner.os }}-bundle-${{ github.sha }}
+          restore-keys: ccache-${{ runner.os }}-bundle-
+
+      - name: Android SDK components
+        run: |
+          SDK_MANAGER="${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDK_MANAGER" --licenses > /dev/null
+          "$SDK_MANAGER" "platforms;android-36" "ndk;${NDK_VERSION}" "cmake;${CMAKE_VERSION}"
+
+      - name: Build
+        run: |
+          export ANDROID_NDK_ROOT="${ANDROID_SDK_ROOT}/ndk/${NDK_VERSION}"
+          export CCACHE_DIR="$HOME/.cache/ccache"
+          mkdir -p "$CCACHE_DIR"
+          ccache --max-size=5G
+          chmod +x .ci/android/build.sh
+          CCACHE=true .ci/android/build.sh -t standard -b Release -r
+
+      - name: Pack the bundle
+        run: |
+          export ANDROID_NDK_ROOT="${ANDROID_SDK_ROOT}/ndk/${NDK_VERSION}"
+          APK=$(ls artifacts/*.apk | head -n 1)
+          mkdir -p work && cd work && unzip -q -o "../$APK" 'lib/arm64-v8a/liblemon-android.so' && cd ..
+          BASE="https://github.com/${{ github.repository }}/releases/download/v${{ inputs.version }}"
+          scripts/make_knp.sh work/lib/arm64-v8a/liblemon-android.so "${{ inputs.version }}" 0 "$BASE" out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle
+          path: out/
+          retention-days: 14
+
+      - name: Publish
+        if: ${{ inputs.publish }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ inputs.version }}" out/ext-${{ inputs.version }}.knp out/index.json \
+            --title "v${{ inputs.version }}" --notes "Bundle ${{ inputs.version }}: library, manifest and the source of this exact commit."

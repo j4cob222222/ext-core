@@ -19,6 +19,7 @@ add_library(lemon-android SHARED
     native_input.cpp
     online_room.cpp
     native_post_processing.cpp
+    ext_entry.cpp
 )
 
 set_property(TARGET lemon-android PROPERTY IMPORTED_LOCATION ${FFmpeg_LIBRARY_DIR})

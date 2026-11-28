@@ -1201,8 +1201,16 @@ Common::Android::SoftwareKeyboard::AndroidKeyboard* EmulationSession::SoftwareKe
     return m_software_keyboard;
 }
 
+// The add-on entry point (ext_entry.cpp) runs this library without the app's Java classes: their callbacks are skipped when those classes were never looked up.
+static bool HasJavaFrontend() {
+    return Common::Android::GetNativeLibraryClass() != nullptr;
+}
+
 void EmulationSession::LoadDiskCacheProgress(VideoCore::LoadCallbackStage stage, int progress,
                                              int max) {
+    if (!HasJavaFrontend()) {
+        return;
+    }
     JNIEnv* env = Common::Android::GetEnvForThread();
     env->CallStaticVoidMethod(Common::Android::GetDiskCacheProgressClass(),
                               Common::Android::GetDiskCacheLoadProgress(), static_cast<jint>(stage),
@@ -1210,18 +1218,27 @@ void EmulationSession::LoadDiskCacheProgress(VideoCore::LoadCallbackStage stage,
 }
 
 void EmulationSession::OnEmulationStarted() {
+    if (!HasJavaFrontend()) {
+        return;
+    }
     JNIEnv* env = Common::Android::GetEnvForThread();
     env->CallStaticVoidMethod(Common::Android::GetNativeLibraryClass(),
                               Common::Android::GetOnEmulationStarted());
 }
 
 void EmulationSession::OnEmulationStopped(Core::SystemResultStatus result) {
+    if (!HasJavaFrontend()) {
+        return;
+    }
     JNIEnv* env = Common::Android::GetEnvForThread();
     env->CallStaticVoidMethod(Common::Android::GetNativeLibraryClass(),
                               Common::Android::GetOnEmulationStopped(), static_cast<jint>(result));
 }
 
 void EmulationSession::ChangeProgram(std::size_t program_index) {
+    if (!HasJavaFrontend()) {
+        return;
+    }
     JNIEnv* env = Common::Android::GetEnvForThread();
     env->CallStaticVoidMethod(Common::Android::GetNativeLibraryClass(),
                               Common::Android::GetOnProgramChanged(),
