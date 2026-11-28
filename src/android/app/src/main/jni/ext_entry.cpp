@@ -9,8 +9,11 @@
 #include <condition_variable>
 #include <filesystem>
 #include <mutex>
+#include <optional>
+#include <span>
 #include <string>
 #include <thread>
+#include <vector>
 
 #include <android/native_window_jni.h>
 #include <jni.h>
@@ -72,6 +75,36 @@ bool MapKey(jint code, Button& out) {
 void SetStick(int stick) {
     Pad()->SetStickPosition(0, static_cast<InputCommon::VirtualGamepad::VirtualStick>(stick), g_stick[stick][0],
                             -g_stick[stick][1]);
+}
+
+// A match list crosses as long[] pairs [address, value, address, value, ...], the value's 32 bits (sign-extended): the launcher's Memory search card
+// (kiwi.memsearch.MemSearchCard) reads them, and sends a candidate list back the same way for a refine.
+jlongArray Pairs(JNIEnv* env, const std::vector<Core::MemorySearch::Match>& matches) {
+    std::vector<jlong> flat(matches.size() * 2);
+    for (size_t i = 0; i < matches.size(); i++) {
+        flat[i * 2] = static_cast<jlong>(matches[i].address);
+        flat[i * 2 + 1] = static_cast<jlong>(matches[i].value);
+    }
+    jlongArray array = env->NewLongArray(static_cast<jsize>(flat.size()));
+    if (array != nullptr && !flat.empty()) {
+        env->SetLongArrayRegion(array, 0, static_cast<jsize>(flat.size()), flat.data());
+    }
+    return array;
+}
+
+std::vector<Core::MemorySearch::Match> Candidates(JNIEnv* env, jlongArray array) {
+    std::vector<Core::MemorySearch::Match> out;
+    const jsize length = array != nullptr ? env->GetArrayLength(array) : 0;
+    if (length <= 0 || length % 2 != 0) {
+        return out;
+    }
+    std::vector<jlong> flat(static_cast<size_t>(length));
+    env->GetLongArrayRegion(array, 0, length, flat.data());
+    out.reserve(flat.size() / 2);
+    for (size_t i = 0; i < flat.size(); i += 2) {
+        out.push_back({.address = static_cast<u64>(flat[i]), .value = static_cast<s32>(flat[i + 1])});
+    }
+    return out;
 }
 
 void Run(std::string path) {
@@ -220,6 +253,60 @@ JNIEXPORT void JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_shutdown(
         g_thread.join();
     }
     g_booted = false;
+}
+
+// Memory search (the launcher's kiwi.memsearch card): a value scanner over the title's heap, written for this library's own core/memory_search. Older
+// libraries lack these; the launcher asks for them only after a call answers, so an older bundle simply has no Search tab. type: 0 integer, 1 float; cmp: 0
+// increased, 1 decreased, 2 unchanged, -1 equal to the needle (refine only).
+JNIEXPORT jlongArray JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_memSearch(JNIEnv* env, jclass, jint needle, jint type,
+                                                                                    jfloat tolerance) {
+    return Pairs(env, EmulationSession::GetInstance().CheatSearch(
+                          static_cast<s32>(needle), static_cast<Core::MemorySearch::ValueType>(type), tolerance));
+}
+
+// The library does not say whether the snapshot fitted in memory (a failed one leaves nothing to compare), so this answers 0 and a comparison then lists nothing.
+JNIEXPORT jint JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_memSnapshot(JNIEnv*, jclass) {
+    EmulationSession::GetInstance().CheatTakeSnapshot();
+    return 0;
+}
+
+JNIEXPORT jlongArray JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_memCompare(JNIEnv* env, jclass, jint cmp, jint type) {
+    return Pairs(env, EmulationSession::GetInstance().CheatCompareSnapshot(
+                          static_cast<Core::MemorySearch::Comparison>(cmp), static_cast<Core::MemorySearch::ValueType>(type)));
+}
+
+JNIEXPORT jlongArray JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_memRefine(JNIEnv* env, jclass, jlongArray candidates,
+                                                                                    jint cmp, jint needle, jint type,
+                                                                                    jfloat tolerance) {
+    const auto list = Candidates(env, candidates);
+    const std::optional<Core::MemorySearch::Comparison> comparison =
+        cmp < 0 ? std::nullopt : std::make_optional(static_cast<Core::MemorySearch::Comparison>(cmp));
+    return Pairs(env, EmulationSession::GetInstance().CheatRefine(
+                          list, comparison, static_cast<s32>(needle), static_cast<Core::MemorySearch::ValueType>(type),
+                          tolerance));
+}
+
+JNIEXPORT jboolean JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_memWrite(JNIEnv* env, jclass, jlong address,
+                                                                                  jbyteArray value) {
+    const jsize length = value != nullptr ? env->GetArrayLength(value) : 0;
+    if (length <= 0) {
+        return JNI_FALSE;
+    }
+    std::vector<u8> bytes(static_cast<size_t>(length));
+    env->GetByteArrayRegion(value, 0, length, reinterpret_cast<jbyte*>(bytes.data()));
+    return EmulationSession::GetInstance().CheatWrite(static_cast<u64>(address), bytes) ? JNI_TRUE : JNI_FALSE;
+}
+
+JNIEXPORT void JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_memFreeze(JNIEnv*, jclass, jlong address, jint value) {
+    EmulationSession::GetInstance().CheatSetFrozen(static_cast<u64>(address), static_cast<s32>(value));
+}
+
+JNIEXPORT void JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_memUnfreeze(JNIEnv*, jclass, jlong address) {
+    EmulationSession::GetInstance().CheatClearFrozen(static_cast<u64>(address));
+}
+
+JNIEXPORT jlongArray JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_memFrozen(JNIEnv* env, jclass) {
+    return Pairs(env, EmulationSession::GetInstance().CheatGetFrozen());
 }
 
 } // extern "C"
