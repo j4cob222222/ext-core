@@ -69,6 +69,9 @@ if (IOS)
 endif()
 AddJsonPackage(httplib)
 
+# nlohmann_json (common, core and cpp-jwt link it; cpp-jwt looks for it before it is configured)
+AddJsonPackage(nlohmann)
+
 if (YUZU_STATIC_ROOM)
     return()
 endif()
