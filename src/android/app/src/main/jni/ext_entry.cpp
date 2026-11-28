@@ -18,6 +18,7 @@
 #include <android/native_window_jni.h>
 #include <jni.h>
 
+#include "common/android/id_cache.h"
 #include "common/fs/fs.h"
 #include "common/fs/path_util.h"
 #include "common/logging.h"
@@ -129,6 +130,13 @@ void Run(std::string path) {
 } // namespace
 
 extern "C" {
+
+// Loading the library hands the JavaVM to the code that attaches its own threads (the vibration thread of the Android input driver starts at once and needs it);
+// none of this project's Java classes are looked up
+JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void*) {
+    Common::Android::SetJavaVm(vm);
+    return JNI_VERSION_1_6;
+}
 
 JNIEXPORT jint JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_abiVersion(JNIEnv*, jclass) {
     return kAbiVersion;

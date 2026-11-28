@@ -467,6 +467,11 @@ namespace Common::Android {
     }
 #endif
 
+void SetJavaVm(JavaVM* vm) {
+    s_java_vm = vm;
+    InitFFmpegOnLoad(vm);
+}
+
 void Initialize(JavaVM* vm, JNIEnv *env) {
     s_java_vm = vm;
     InitFFmpegOnLoad(vm);

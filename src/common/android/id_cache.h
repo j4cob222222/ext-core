@@ -12,6 +12,8 @@
 namespace Common::Android {
 
 void Initialize(JavaVM* vm, JNIEnv *env);
+/// Only the JavaVM, for a host that has none of this project's Java classes (the launcher's add-on entry point): threads can attach to it, and the calls that need a class stay unused
+void SetJavaVm(JavaVM* vm);
 JNIEnv* GetEnvForThread();
 
 /**
