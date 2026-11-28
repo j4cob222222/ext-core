@@ -74,22 +74,49 @@ jobs:
           yes | "$SDK_MANAGER" --licenses > /dev/null
           "$SDK_MANAGER" "platforms;android-36" "ndk;${NDK_VERSION}" "cmake;${CMAKE_VERSION}"
 
-      - name: Build
+      - name: Build the library (CMake only, every compile error reported)
+        shell: bash
         run: |
           export ANDROID_NDK_ROOT="${ANDROID_SDK_ROOT}/ndk/${NDK_VERSION}"
           export CCACHE_DIR="$HOME/.cache/ccache"
           mkdir -p "$CCACHE_DIR"
           ccache --max-size=5G
-          chmod +x .ci/android/build.sh
-          CCACHE=true .ci/android/build.sh -t standard -b Release -r
+          CMAKE="${ANDROID_SDK_ROOT}/cmake/${CMAKE_VERSION}/bin/cmake"
+          NINJA="${ANDROID_SDK_ROOT}/cmake/${CMAKE_VERSION}/bin/ninja"
+          "$CMAKE" -S . -B build -G Ninja -DCMAKE_MAKE_PROGRAM="$NINJA" \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_ROOT/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-31 -DANDROID_ARM_NEON=true \
+            -DCMAKE_BUILD_TYPE=Release -DENABLE_QT=0 -DENABLE_WEB_SERVICE=1 -DENABLE_UPDATE_CHECKER=OFF \
+            -DYUZU_USE_CPM=ON -DCPMUTIL_FORCE_BUNDLED=ON -DYUZU_USE_BUNDLED_FFMPEG=ON \
+            -DBUILD_TESTING=OFF -DYUZU_TESTS=OFF -DDYNARMIC_TESTS=OFF -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
+            -DYUZU_GIT_COMMIT_HASH="$(git rev-parse HEAD)" 2>&1 | tee configure.log
+          [ "${PIPESTATUS[0]}" = 0 ]
+          # -k 0: keep compiling after a failure, so one run lists every error
+          set +e
+          "$CMAKE" --build build --target lemon-android -- -k 0 2>&1 | tee build.log
+          RC=${PIPESTATUS[0]}
+          echo "::group::Every compile error"
+          grep -h "error:" build.log | sed 's#/home/runner/work/[^/]*/[^/]*/##' | sort | uniq -c | sort -rn | head -200
+          echo "::endgroup::"
+          exit $RC
 
       - name: Pack the bundle
         run: |
           export ANDROID_NDK_ROOT="${ANDROID_SDK_ROOT}/ndk/${NDK_VERSION}"
-          APK=$(ls artifacts/*.apk | head -n 1)
-          mkdir -p work && cd work && unzip -q -o "../$APK" 'lib/arm64-v8a/liblemon-android.so' && cd ..
+          LIB=$(find build -name 'liblemon-android.so' | head -n 1)
+          [ -n "$LIB" ] || { echo "no library built"; exit 1; }
           BASE="https://github.com/${{ github.repository }}/releases/download/v${{ inputs.version }}"
-          scripts/make_knp.sh work/lib/arm64-v8a/liblemon-android.so "${{ inputs.version }}" 0 "$BASE" out
+          scripts/make_knp.sh "$LIB" "${{ inputs.version }}" 0 "$BASE" out
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs
+          path: |
+            configure.log
+            build.log
+          retention-days: 14
 
       - uses: actions/upload-artifact@v4
         with:

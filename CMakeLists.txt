@@ -33,6 +33,30 @@ include(CMakeDependentOption)
 include(CTest)
 include(CPMUtil)
 
+# The NDK 28 libc++ no longer includes these headers on its own; much of the tree relied on that, so every C++ file gets them first
+if (ANDROID)
+    add_compile_options(
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include algorithm>"
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include array>"
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include atomic>"
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include cerrno>"
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include chrono>"
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include cstddef>"
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include cstdio>"
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include cstdlib>"
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include cstring>"
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include functional>"
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include limits>"
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include memory>"
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include mutex>"
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include optional>"
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include string>"
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include type_traits>"
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include utility>"
+        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include vector>"
+    )
+endif()
+
 if (NOT DEFINED ARCHITECTURE)
     message(FATAL_ERROR "Architecture didn't make it out of scope, did you delete DetectArchitecture.cmake?")
 endif()
