@@ -109,6 +109,14 @@ jobs:
           BASE="https://github.com/${{ github.repository }}/releases/download/v${{ inputs.version }}"
           scripts/make_knp.sh "$LIB" "${{ inputs.version }}" 0 "$BASE" out
 
+      - name: Sign the index
+        env:
+          EXT_SIGNING_KEY: ${{ secrets.EXT_SIGNING_KEY }}
+        run: |
+          printf '%s\n' "$EXT_SIGNING_KEY" > "$RUNNER_TEMP/key.pem"
+          openssl dgst -sha256 -sign "$RUNNER_TEMP/key.pem" -out out/index.json.sig out/index.json
+          rm -f "$RUNNER_TEMP/key.pem"
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -129,5 +137,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v${{ inputs.version }}" out/ext-${{ inputs.version }}.knp out/index.json \
+          gh release create "v${{ inputs.version }}" out/ext-${{ inputs.version }}.knp out/index.json out/index.json.sig \
             --title "v${{ inputs.version }}" --notes "Bundle ${{ inputs.version }}: library, manifest and the source of this exact commit."
