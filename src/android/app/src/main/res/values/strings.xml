@@ -1,0 +1,2444 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: Copyright 2026 Lemon-Project -->
+
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+
+    <!-- General application strings -->
+    <string name="app_name" translatable="false">Lemon</string>
+    <string name="app_disclaimer">This software will run games for the Nintendo Switch game console. No game titles or keys are included.&lt;br /&gt;&lt;br /&gt;Before you begin, please locate your <![CDATA[<b> prod.keys </b>]]> file on your device storage.</string>
+    <string name="notice_notification_channel_name">Notices and errors</string>
+    <string name="notice_notification_channel_id" translatable="false">noticesAndErrors</string>
+    <string name="notice_notification_channel_description">Shows notifications when something goes wrong.</string>
+    <string name="notification_permission_not_granted">Notification permission not granted!</string>
+    <string name="app_notification_channel_name" translatable="false">Lemon</string>
+    <string name="app_notification_channel_id" translatable="false">Lemon</string>
+    <string name="app_notification_channel_description">Lemon Switch emulator notifications</string>
+    <string name="app_notification_running">Lemon is Running</string>
+    <string name="seconds">Seconds</string>
+
+    <!-- Spinbox strings -->
+    <string name="increment">Increment</string>
+    <string name="decrement">Decrement</string>
+    <string name="value_too_low">Value must be at least %1$d</string>
+    <string name="value_too_high">Value must be at most %1$d</string>
+    <string name="invalid_value">Invalid value</string>
+
+    <string name="using_per_game_config">Using Per-Game Config</string>
+
+    <!-- Input Overlay -->
+    <string name="show_input_overlay">Show Input Overlay</string>
+    <string name="show_input_overlay_description">Display touch controls overlay during emulation</string>
+    <string name="overlay_snap_to_grid">Snap to Grid</string>
+    <string name="overlay_snap_to_grid_description">Snap overlay controls to a grid when editing</string>
+    <string name="overlay_grid_size">Grid Size</string>
+    <string name="overlay_grid_size_description">Size of the grid cells in pixels</string>
+    <string name="input_overlay_behavior">Behavior</string>
+    <string name="overlay_auto_hide">Overlay Auto Hide</string>
+    <string name="overlay_auto_hide_description">Automatically hide the touch controls overlay after the specified time of inactivity.</string>
+    <string name="enable_input_overlay_auto_hide">Enable Overlay Auto Hide</string>
+    <string name="hide_overlay_on_controller_input">Hide Overlay on Controller Input</string>
+    <string name="hide_overlay_on_controller_input_description">Automatically hide the touch controls overlay when a physical controller is used. Overlay reappears when controller is disconnected.</string>
+    <string name="button_layout">Button layout</string>
+    <string name="button_layout_description">Nintendo swaps A↔B and X↔Y of physical controllers in games, so each button presses what a Switch has in its place.</string>
+    <string name="button_layout_standard">As labelled</string>
+    <string name="button_layout_nintendo">Nintendo</string>
+    <string name="invert_confirm_back_controller_buttons">Invert Confirm/Back Controller Buttons</string>
+    <string name="invert_confirm_back_controller_buttons_description">Swap Android Confirm and Back button handling to match both Switch and Xbox styles while using the app UI.</string>
+
+    <string name="input_overlay_options">Input Overlay</string>
+    <string name="input_overlay_options_description">Configure on-screen controls</string>
+    <string name="edit_overlay_layout">Edit Overlay Layout</string>
+    <string name="edit_overlay_layout_description">Adjust the position and scale of on-screen controls</string>
+
+
+    <!-- Stats Overlay settings -->
+    <string name="process_ram">Process RAM: %1$d MB</string>
+    <string name="shaders_prefix">Building</string>
+    <string name="shaders_suffix">Shader(s)</string>
+    <string name="charging">(Charging)</string>
+
+    <string name="system_info_label">System:</string>
+    <string name="show_stats_overlay">Show Performance Stats Overlay</string>
+    <string name="stats_overlay_customization">Customization</string>
+    <string name="stats_overlay_items">Visibility</string>
+    <string name="stats_overlay_options">Performance Overlay</string>
+    <string name="enable_stats_overlay_">Enable Performance Stats Overlay</string>
+    <string name="stats_overlay_options_description">Configure what information is shown in the performance stats overlay</string>
+    <string name="show_fps">Show FPS</string>
+    <string name="show_fps_description">Display current frames per second</string>
+    <string name="show_frametime">Show Frametime</string>
+    <string name="show_app_ram_usage">Show App Memory Usage</string>
+    <string name="show_app_ram_usage_description">Display the amount of RAM the emulator is using</string>
+    <string name="show_system_ram_usage">Show System Memory Usage</string>
+    <string name="show_system_ram_usage_description">Display the amount of RAM used by the system</string>
+    <string name="show_bat_temperature">Show Battery Temperature</string>
+    <string name="bat_temperature_unit">Battery Temperature Units</string>
+    <string name="show_power_info">Show Battery Info</string>
+    <string name="show_power_info_description">Display current power draw and remaining capacity on battery</string>
+    <string name="show_shaders_building">Show Shaders Building</string>
+    <string name="show_shaders_building_description">Display current number of shaders being built</string>
+    <string name="pipeline_worker_cores">Pipeline Worker Threads</string>
+    <string name="pipeline_worker_cores_description">Manage the amount of cores used for building Vulkan pipelines, the higher value will improve pipeline compilation performance but temperatures will increase as well.</string>
+    <string name="overlay_position">Overlay Position</string>
+    <string name="overlay_position_description">Choose where the overlay is displayed on the screen</string>
+    <string name="overlay_position_top_left">Top Left</string>
+    <string name="overlay_position_top_right">Top Right</string>
+    <string name="overlay_position_bottom_left">Bottom Left</string>
+    <string name="overlay_position_bottom_right">Bottom Right</string>
+    <string name="overlay_position_center_top">Center Top</string>
+    <string name="overlay_position_center_bottom">Center Bottom</string>
+    <string name="perf_overlay_background">Overlay Background</string>
+    <string name="perf_overlay_background_description">Adds a background behind the overlay for easier reading</string>
+
+    <!-- Device Overlay settings -->
+    <string name="show_soc_overlay">Show Device Info Overlay</string>
+    <string name="enable_soc_overlay">Enable Device Overlay</string>
+    <string name="soc_overlay_options">Device Overlay</string>
+    <string name="soc_overlay_options_description">Configure what information is shown in the device overlay</string>
+
+    <string name="show_build_id">Show Build ID</string>
+    <string name="show_driver_version">Show Driver Version</string>
+    <string name="show_device_model">Show Device Model</string>
+    <string name="show_gpu_model">Show GPU Model</string>
+    <string name="show_soc_model">Show SoC Model</string>
+    <string name="show_fw_version">Show Firmware Version</string>
+
+    <!-- Eden\'s Veil -->
+    <string name="buffer_reorder_disable">Disable Buffer Reorder</string>
+    <string name="buffer_reorder_disable_description">When checked, disables reordering of mapped memory uploads which allows to associate uploads with specific draws. May reduce performance in some cases.</string>
+
+    <string name="use_sync_core">Synchronize Core Speed</string>
+    <string name="use_sync_core_description">Synchronize the core tick speed to the maximum speed percentage to improve performance without altering the game\'s actual speed.</string>
+    <string name="cpuopt_unsafe_host_mmu">Enable Host MMU Emulation</string>
+    <string name="cpuopt_unsafe_host_mmu_description">This optimization speeds up memory accesses by the guest program. Enabling it causes guest memory reads/writes to be done directly into memory and make use of Host\'s MMU. Disabling this forces all memory accesses to use Software MMU Emulation.</string>
+    <string name="debug_knobs">Debug knobs</string>
+    <string name="debug_knobs_description">For development use only.</string>
+    <string name="debug_knobs_hint">0 to 65535</string>
+
+    <!-- NVDEC Emulation -->
+    <string name="nvdec_emulation">NVDEC Emulation</string>
+    <string name="nvdec_emulation_description">Change to CPU if a crash occurs on cinematics.</string>
+    <string name="nvdec_emulation_cpu" translatable="false">CPU</string>
+    <string name="nvdec_emulation_gpu" translatable="false">GPU</string>
+    <string name="nvdec_emulation_none">None</string>
+
+    <!-- Optimize SPIRV output -->
+    <string name="never">Never</string>
+    <string name="on_load">On Load</string>
+    <string name="always">Always</string>
+
+    <!-- Multiplayer -->
+    <string name="multiplayer">Multiplayer</string>
+    <string name="multiplayer_description">Host your own game room or join an existing one to play with people</string>
+    <string name="multiplayer_create_room">Create</string>
+    <string name="multiplayer_join_room">Join</string>
+    <string name="multiplayer_public_room">Browse Public Rooms</string>
+    <string name="multiplayer_username">Username</string>
+    <string name="multiplayer_ip_address">IP Address</string>
+    <string name="multiplayer_ip_port">Port</string>
+    <string name="multiplayer_create_room_success">Room created successfully</string>
+    <string name="multiplayer_join_room_success">Joined room successfully</string>
+    <string name="multiplayer_exit_room">Exit Room</string>
+    <string name="multiplayer_network_error">Network error</string>
+    <string name="multiplayer_lost_connection">Lost connection</string>
+    <string name="multiplayer_name_collision">Username already taken</string>
+    <string name="multiplayer_mac_collision">MAC Address collision</string>
+    <string name="multiplayer_console_id_collision">Console ID collision</string>
+    <string name="multiplayer_wrong_version">Wrong version</string>
+    <string name="multiplayer_wrong_password">Wrong password</string>
+    <string name="multiplayer_could_not_connect">Could not connect</string>
+    <string name="multiplayer_room_is_full">Room is full</string>
+    <string name="multiplayer_host_banned">You are banned from this room</string>
+    <string name="multiplayer_permission_denied">Permission denied</string>
+    <string name="multiplayer_no_such_user">No such user</string>
+    <string name="multiplayer_already_in_room">Already in room</string>
+    <string name="multiplayer_create_room_error">Create room error</string>
+    <string name="multiplayer_host_kicked">Host kicked</string>
+    <string name="multiplayer_unknown_error">Unknown error</string>
+    <string name="multiplayer_room_uninitialized">Room uninitialized</string>
+    <string name="multiplayer_room_idle">Room idle</string>
+    <string name="multiplayer_room_joining">Room joining</string>
+    <string name="multiplayer_room_joined">Room joined</string>
+    <string name="multiplayer_room_moderator">Room moderator</string>
+    <string name="multiplayer_member_join">%1$s joined</string>
+    <string name="multiplayer_member_leave">%1$s left</string>
+    <string name="multiplayer_member_kicked">%1$s kicked</string>
+    <string name="multiplayer_member_banned">%1$s banned</string>
+    <string name="multiplayer_address_unbanned">Address unbanned</string>
+    <string name="multiplayer_kick_member">Kick Out</string>
+    <string name="multiplayer_password">Password</string>
+    <string name="multiplayer_joining">Joining…</string>
+    <string name="multiplayer_creating">Creating…</string>
+    <string name="multiplayer_room_name">Room Name</string>
+    <string name="multiplayer_max_players_value">Max Players: %d</string>
+    <string name="multiplayer_chat">Chat</string>
+    <string name="multiplayer_more_options">More Options</string>
+    <string name="chat">Chat</string>
+    <string name="clear">Clear</string>
+    <string name="type_message">Type message…</string>
+    <string name="send_message">Send Message</string>
+    <string name="multiplayer_moderation">Moderation</string>
+    <string name="multiplayer_moderation_title">Ban List</string>
+    <string name="multiplayer_no_bans">No banned users</string>
+    <string name="multiplayer_unban_title">Unban User</string>
+    <string name="multiplayer_unban">Unban</string>
+    <string name="multiplayer_unban_message">Are you sure you want to unban %1$s?</string>
+    <string name="multiplayer_ban">Ban User</string>
+    <string name="multiplayer_room_browser">Public Rooms</string>
+    <string name="multiplayer_no_rooms_found">No public rooms found</string>
+    <string name="multiplayer_password_required">Password Required</string>
+    <string name="multiplayer_player_count">: %1$d/%2$d</string>
+    <string name="multiplayer_game">Game</string>
+    <string name="multiplayer_no_game_info">Any Game</string>
+    <string name="multiplayer_password_protected">Password protected room</string>
+    <string name="multiplayer_hide_full_rooms">Hide Full Rooms</string>
+    <string name="multiplayer_hide_empty_rooms">Hide Empty Rooms</string>
+    <string name="multiplayer_tap_refresh_to_check_again">Tap refresh to check again</string>
+    <string name="multiplayer_search_public_lobbies">Search Lobbies…</string>
+    <string name="multiplayer_preferred_game_name">Preferred Game</string>
+    <string name="multiplayer_lobby_type">Lobby Type</string>
+    <string name="multiplayer_room_name_error">Must be between 3 and 20 characters</string>
+    <string name="multiplayer_required">Required</string>
+    <string name="multiplayer_token_required">Web Token required, go to Advanced Settings -> System -> Network</string>
+    <string name="multiplayer_ip_error">Invalid IP format</string>
+    <string name="multiplayer_username_error">Must be between 4–20 characters, and contain alphanumeric characters, periods, dashes, underscores, and spaces only</string>
+    <string name="multiplayer_nickname_invalid">Username invalid, ensure it is set properly in System -> Network</string>
+    <string name="multiplayer_token_error">Must be 48 characters, and lowercase a-z only</string>
+    <string name="multiplayer_port_error">Must be between 1 and 65535</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">Ok</string>
+    <string name="refresh">Refresh</string>
+    <string name="room_list">Room List</string>
+    <string name="multiplayer_public_visibility">Public</string>
+    <string name="multiplayer_unlisted_visibility">Unlisted</string>
+
+    <!-- Setup strings -->
+    <string name="welcome">Welcome!</string>
+    <string name="welcome_description">Learn how to setup &lt;b>Lemon&lt;/b> and jump into emulation.</string>
+    <string name="get_started">Get started</string>
+    <string name="keys">Keys</string>
+    <string name="keys_description">Select your &lt;b>prod.keys&lt;/b> file</string>
+    <string name="firmware">Firmware</string>
+    <string name="firmware_description">Select your &lt;b>firmware.zip&lt;/b> file</string>
+    <string name="games">Games</string>
+    <string name="games_description">Select your &lt;b>Games&lt;/b> folder</string>
+    <string name="done">Done</string>
+    <string name="done_description">You\'re all set.\nEnjoy your games!</string>
+    <string name="next">Next</string>
+    <string name="back">Back</string>
+    <string name="add_games">Add Games</string>
+    <string name="step_complete">Complete!</string>
+
+    <!-- Home strings -->
+
+    <string name="alphabetical">Alphabetical</string>
+    <string name="view_list">List</string>
+    <string name="view_grid">Grid</string>
+    <string name="view_grid_compact">Compact Grid</string>
+    <string name="view_carousel">Carousel</string>
+    <string name="game_image_desc">Screenshot for %1$s</string>
+    <string name="folder">Folder</string>
+    <string name="dont_show_again">Don\'t Show Again</string>
+    <string name="support_prompt_title">Enjoying Lemon?</string>
+    <string name="support_prompt_description">Lemon is a small independent project. If you enjoy it, you can help keep it going with a Ko-fi or by buying me a coffee, or join the community on Discord to share feedback and get help. Thank you!</string>
+    <string name="not_now">Not now</string>
+    <string name="add_directory_success">New game directory added successfully </string>
+    <string name="enable_update_checks">Check for Updates</string>
+    <string name="enable_update_checks_description">Check for updates on launch, and optionally download and install the new update.</string>
+    <string name="update_available">Update Available</string>
+    <string name="update_available_description">A new version is available: %1$s\n\nWould you like to download it?</string>
+    <string name="downloading_update">Downloading Update</string>
+    <string name="update_download_failed">Failed to download update</string>
+    <string name="update_installed_successfully">Update installed successfully</string>
+    <string name="update_install_failed">Failed to install update: %1$s</string>
+    <string name="home_search">Search</string>
+    <string name="home_settings">Settings</string>
+    <string name="empty_gamelist">No files were found or no game directory has been selected yet.</string>
+    <string name="lemon_library">Library</string>
+    <string name="lemon_view_details">View details</string>
+    <string name="lemon_all_games">All games</string>
+    <string name="lemon_game_folders">Game folders</string>
+    <string name="lemon_manage_data">Manage data</string>
+    <string name="lemon_more_options">More options</string>
+    <string name="lemon_stat_games">Games</string>
+    <string name="lemon_stat_playtime">Total playtime</string>
+    <string name="lemon_stat_sessions">Sessions</string>
+    <string name="lemon_perf_title">Performance profile</string>
+    <string name="lemon_perf_resolution">Resolution</string>
+    <string name="lemon_perf_speed">Speed limit</string>
+    <string name="lemon_perf_driver">GPU driver</string>
+    <string name="lemon_speed_unlimited">Unlimited</string>
+    <string name="lemon_about_credits_title">Credits</string>
+    <string name="lemon_about_credits_body">Built on the work of the open-source emulation community, from yuzu to every project that came after it. Thank you.</string>
+    <string name="lemon_tab_data">Data and saves</string>
+    <string name="lemon_search_settings">Search settings</string>
+    <string name="settings_search_no_results">No settings match your search</string>
+    <string name="lemon_welcome_title">Welcome to Lemon</string>
+    <string name="lemon_welcome_subtitle">Switch on your Android, tuned for Adreno</string>
+    <string name="lemon_welcome_feature_driver">Lemon-Ade GPU driver built in</string>
+    <string name="lemon_welcome_feature_lite">Lighter settings for less powerful GPUs</string>
+    <string name="lemon_welcome_feature_migrate">Bring your saves over from Eden or Citron</string>
+    <string name="lemon_welcome_feature_savestate">Quick save in any game</string>
+    <string name="lemon_welcome_start">Get started</string>
+    <string name="lemon_ui_modern_title">New interface</string>
+    <string name="lemon_ui_modern_description">The redesigned Lemon interface. Turn it off to go back to the classic one; it applies when you return to the library.</string>
+    <string name="manage_game_folders">Manage game folders</string>
+    <string name="select_games_folder_description">Allows Lemon to populate the games list</string>
+    <string name="add_games_warning">Skip selecting games folder?</string>
+    <string name="add_games_warning_description">Games won\'t be displayed in the Games list if a folder isn\'t selected.</string>
+    <string name="add_games_warning_help">https://yuzu-mirror.github.io/help/quickstart/#dumping-games</string>
+    <string name="home_search_games">Search games</string>
+    <string name="continue_playing">Continue playing</string>
+    <string name="search_settings">Search settings</string>
+    <string name="install_prod_keys">Install prod.keys</string>
+    <string name="install_prod_keys_description">Required to decrypt retail games</string>
+    <string name="install_prod_keys_warning">Skip adding keys?</string>
+    <string name="install_prod_keys_warning_description">Valid keys are required to emulate retail games. Only homebrew apps will function if you continue.</string>
+    <string name="install_prod_keys_warning_help">https://yuzu-mirror.github.io/help/quickstart/#guide-introduction</string>
+    <string name="install_firmware_warning">Skip adding firmware?</string>
+    <string name="emulator_data">Setup Emulator Data</string>
+    <string name="emulator_data_description">Keys are required in order for the emulator to work and firmware is recommended and required for using the QLaunch applet</string>
+    <string name="permissions">Grant Permissions</string>
+    <string name="permissions_description">Grant optional permissions to use specific features of the emulator</string>
+    <string name="install_firmware_warning_description">Many games require access to firmware to run properly.</string>
+    <string name="install_firmware_warning_help">https://yuzu-mirror.github.io/help/quickstart/#guide-introduction</string>
+    <string name="notifications">Notifications</string>
+    <string name="notifications_description">Grant the notification permission</string>
+    <string name="setup_step_of">Step %1$d of %2$d</string>
+    <string name="setup_required">Required</string>
+    <string name="setup_later">Later</string>
+    <string name="library_view">View</string>
+    <string name="library_view_carousel">Carousel</string>
+    <string name="library_view_grid">Grid</string>
+    <string name="library_view_list">List</string>
+    <string name="pull_to_refresh">Pull down to refresh</string>
+    <string name="pull_release">Release to refresh</string>
+    <string name="scan_listing">Looking for games…</string>
+    <string name="scan_loading">Loading your games… %1$d of %2$d</string>
+    <string name="scan_decoding">Preparing a compressed game for the first time: %1$s of %2$s (only once)</string>
+    <string name="permission_denied">Permission denied</string>
+    <string name="permission_denied_description">You denied this permission too many times and now you have to manually grant it in system settings.</string>
+    <string name="about">About</string>
+    <string name="about_description">Build version, credits, and more</string>
+    <string name="system_information">System Information</string>
+    <string name="system_information_description">View detailed device information</string>
+    <string name="device_manufacturer">Manufacturer</string>
+    <string name="device_model">Model</string>
+    <string name="product">Product</string>
+    <string name="android_version">Android Version</string>
+    <string name="android_security_patch">Security Patch</string>
+    <string name="build_id">Build ID</string>
+    <string name="general_information">General Information</string>
+    <string name="hardware">Hardware</string>
+    <string name="supported_abis">Supported ABIs</string>
+    <string name="cpu_info">CPU Information</string>
+    <string name="gpu_information">GPU Information</string>
+    <string name="vulkan_driver_version">Vulkan Driver Version</string>
+    <string name="error_getting_emulator_info">Error getting emulator info</string>
+    <string name="memory_info">Memory Information</string>
+    <string name="total_memory">Total Memory</string>
+    <string name="soc">SOC:</string>
+
+    <string name="warning_help">Help</string>
+    <string name="warning">Warning</string>
+    <string name="warning_skip">Skip</string>
+    <string name="warning_cancel">Cancel</string>
+    <string name="install_amiibo_keys">Install Amiibo keys</string>
+    <string name="install_amiibo_keys_description">Required to use Amiibo in game</string>
+    <string name="gpu_driver_fetcher">GPU driver fetcher</string>
+    <string name="gpu_driver_manager">GPU driver manager</string>
+    <string name="install_gpu_driver_description">Install alternative drivers for potentially better performance or accuracy</string>
+    <string name="post_processing">Post-Processing Effects</string>
+    <string name="post_processing_description">ReShade FX effects applied after rendering</string>
+    <string name="post_processing_per_game_description">Configure the effect chain for this game</string>
+    <string name="post_processing_add">Add effect</string>
+    <string name="post_processing_remove">Remove</string>
+    <string name="post_processing_open_list">Open list</string>
+    <string name="post_processing_close_list">Close list</string>
+    <string name="post_processing_remove_all">Remove effects</string>
+    <string name="post_processing_preset_locked">Preset active. Edit it in Post-Processing Effects before starting a game.</string>
+    <string name="post_processing_preset_modified">Values changed from the original preset.</string>
+    <string name="post_processing_presets">Presets</string>
+    <string name="post_processing_preset_new">New preset</string>
+    <string name="post_processing_preset_new_description">Saves the effects you have loaded, with their current values, as a preset you can pick later.</string>
+    <string name="post_processing_preset_name_invalid">Give the preset a name without an equals sign.</string>
+    <string name="post_processing_preset_none">No preset</string>
+    <string name="post_processing_preset_delete">Delete preset</string>
+    <string name="post_processing_preset_reset">Reset preset values</string>
+    <string name="post_processing_reset">Reset to default</string>
+    <string name="post_processing_empty">No effects found. Place .fx files in this folder:</string>
+    <string name="frame_gen">Frame generation</string>
+    <string name="frame_gen_per_game_description">Configure frame generation for this game</string>
+    <string name="frame_gen_description">Inserts generated frames between the rendered ones, with Lemon FG (built in) or Lossless Scaling (needs your own Lossless.dll). Forces FIFO presentation while enabled.</string>
+    <string name="frame_gen_engine">Engine</string>
+    <string name="frame_gen_engine_description">Lemon FG is Lemon\'s own frame generation: built in, nothing else needed, and no Lossless Scaling code in it. Lossless Scaling runs the shaders of your own copy of Lossless.dll; without it installed, Lemon FG is used.</string>
+    <string name="frame_gen_engine_lemon">Lemon FG</string>
+    <string name="lemon_fg_included">Lemon FG is built in</string>
+    <string name="lemon_fg_included_description">Lemon comes with its own frame generation, Lemon FG: nothing to install. Lossless.dll is only needed if you\'d rather use Lossless Scaling\'s frame generation and own a copy of it.</string>
+    <string name="lemon_fg_use">Use Lemon FG</string>
+    <string name="lossless_scaling_load_anyway">Load Lossless.dll</string>
+    <string name="frame_gen_engine_lossless">Lossless Scaling</string>
+    <string name="frame_gen_multiplier">Frame multiplier</string>
+    <string name="frame_gen_multiplier_description">How many frames to display for each rendered frame. Higher values cost proportionally more GPU time. Asking for more than your display can present will slow emulation down.</string>
+    <string name="frame_gen_multiplier_2x">2x</string>
+    <string name="frame_gen_multiplier_3x">3x</string>
+    <string name="frame_gen_multiplier_4x">4x</string>
+    <string name="frame_gen_target_rate">Target frame rate</string>
+    <string name="frame_gen_target_rate_description">Pick the rate your display can actually show. The multiplier then rises or falls on its own to hold it, and rolls back any step that makes the game itself run slower.</string>
+    <string name="frame_gen_target_rate_off">Use a fixed multiplier</string>
+    <string name="frame_gen_target_rate_60">60 FPS</string>
+    <string name="frame_gen_target_rate_90">90 FPS</string>
+    <string name="frame_gen_target_rate_120">120 FPS</string>
+    <string name="frame_gen_on">On</string>
+    <string name="frame_gen_off">Off</string>
+    <string name="frame_gen_fixed">Fixed</string>
+    <string name="frame_gen_flow_auto">Auto</string>
+    <string name="frame_gen_quick_description">Turn frame generation on or off and choose the frame multiplier.</string>
+    <string name="frame_gen_target_rate_quick_description">Generate frames up to a target frame rate. The multiplier adjusts on its own.</string>
+    <string name="frame_gen_flow_scale_quick_description">Resolution used to estimate motion between frames. Lower values save GPU time.</string>
+    <string name="frame_gen_queue_target">Frame queue target</string>
+    <string name="frame_gen_queue_target_description">How many finished frames may wait ahead of the display. Larger queues absorb GPU spikes at the cost of input latency.</string>
+    <string name="frame_gen_queue_target_0">Lowest latency (Unbuffered)</string>
+    <string name="frame_gen_queue_target_1">Balanced (1 frame)</string>
+    <string name="frame_gen_queue_target_2">Smoothest (2 frames)</string>
+    <string name="frame_gen_flow_scale_auto">Match motion estimation to the game</string>
+    <string name="frame_gen_flow_scale_auto_description">Estimate motion at the resolution the game actually renders instead of the upscaled output. Costs nothing in accuracy, since upscaling adds no motion detail.</string>
+    <string name="frame_gen_flow_scale">Motion estimation resolution</string>
+    <string name="frame_gen_flow_scale_description">Resolution of the optical flow pass, as a fraction of the output. Lowering it is the cheapest way to reclaim performance.</string>
+    <string name="frame_gen_unsupported">Frame generation unavailable</string>
+    <string name="frame_gen_unsupported_description">This GPU driver supports neither Lemon FG (it needs subgroup arithmetic in compute shaders) nor Lossless Scaling (it needs the Vulkan memory model and half precision, float16).</string>
+    <string name="lossless_scaling_setup_description">Optional. Provide your own Lossless.dll to use Lossless Scaling\'s frame generation instead of Lemon FG</string>
+    <string name="lossless_scaling_install">Install Lossless.dll</string>
+    <string name="lossless_scaling_install_description">Frame generation needs your own legal copy of Lossless.dll from Lossless Scaling</string>
+    <string name="lossless_scaling_replace_description">Select a different copy of Lossless.dll</string>
+    <string name="frame_generation_support">Frame generation</string>
+    <string name="frame_generation_supported">Supported</string>
+    <string name="frame_generation_unsupported">Unsupported (no Vulkan memory model or float16)</string>
+    <string name="lossless_scaling">Lossless Scaling</string>
+    <string name="lossless_scaling_description">Provide your own copy of Lossless.dll to use Lossless Scaling\'s frame generation instead of Lemon FG</string>
+    <string name="lossless_scaling_installed">Installed</string>
+    <string name="lossless_scaling_not_installed">Not installed</string>
+    <string name="lossless_scaling_replace">Replace</string>
+    <string name="lossless_scaling_remove">Remove</string>
+    <string name="lossless_scaling_remove_description">Delete the installed Lossless.dll and its prepared shaders</string>
+    <string name="lossless_scaling_remove_confirmation">Frame generation will stop working until you install Lossless.dll again. Your original file is not affected.</string>
+    <string name="lossless_scaling_missing">Lossless.dll not installed</string>
+    <string name="lossless_scaling_missing_description">Install it from Settings › Lossless Scaling to use frame generation.</string>
+    <string name="lossless_scaling_locked">Close the game first</string>
+    <string name="lossless_scaling_locked_description">Lossless.dll cannot be changed while a game is running.</string>
+    <string name="lossless_scaling_remove_unavailable">Nothing to remove</string>
+    <string name="lossless_scaling_remove_unavailable_description">Lossless.dll is not installed yet.</string>
+    <string name="lossless_scaling_installing">Preparing frame generation shaders…</string>
+    <string name="lossless_scaling_install_success">Lossless.dll installed successfully</string>
+    <string name="lossless_scaling_install_failed">Could not install Lossless.dll</string>
+    <string name="error_lossless_copy_failed">The selected file could not be copied.</string>
+    <string name="error_lossless_unreadable">The selected file could not be read.</string>
+    <string name="error_lossless_not_pe">The selected file is not a Windows library. Select Lossless.dll from your Lossless Scaling installation.</string>
+    <string name="error_lossless_missing_shaders">This copy of Lossless.dll does not contain the frame generation shaders. Update Lossless Scaling and try again.</string>
+    <string name="error_lossless_translation_failed">The frame generation shaders could not be translated. This version of Lossless Scaling is not supported yet.</string>
+    <string name="error_lossless_cache_failed">The translated shaders could not be written to storage. Check that there is free space available.</string>
+    <string name="advanced_settings">Advanced settings</string>
+    <string name="settings_description">Configure emulator settings</string>
+    <string name="home_show_advanced">More options</string>
+    <string name="home_show_advanced_description">Multiplayer, profiles, post-processing, logs, and more</string>
+    <string name="home_hide_advanced">Fewer options</string>
+    <string name="home_hide_advanced_description">Hide the less commonly used options</string>
+    <string name="search_recently_played">Recently played</string>
+    <string name="search_recently_added">Recently added</string>
+    <string name="filter_favorites">Favorites</string>
+    <string name="open_user_folder">Open Lemon folder</string>
+    <string name="open_user_folder_description">Manage Lemon\'s internal files</string>
+    <string name="app_settings_description">Modify the behavior and look of the app</string>
+    <string name="no_file_manager">No file manager found</string>
+    <string name="notification_no_directory_link">Could not open Lemon directory</string>
+    <string name="notification_no_directory_link_description">Please locate the user folder with the file manager\'s side panel manually.</string>
+    <string name="manage_save_data">Manage save data</string>
+    <string name="migrate_from_emulator">Migrate from another emulator</string>
+    <string name="migrate_from_emulator_description">Bring your saves over from Eden, Citron or yuzu without opening them (plus keys and firmware if Lemon has none yet)</string>
+    <string name="migrate_from_emulator_setup_description">Coming from another emulator? Import your saves, keys and firmware in one step</string>
+    <string name="migrate_no_sources">No compatible emulator found. Eden, Citron, yuzu and other yuzu-based emulators are supported.</string>
+    <string name="migrate_choose_source">Migrate from</string>
+    <string name="migrate_wrong_folder">Pick the main %1$s folder, the one the picker opens on, without going into any subfolder.</string>
+    <string name="migrate_nothing">There is nothing to import from %1$s.</string>
+    <string name="migrate_confirm_title">Migrate from %1$s</string>
+    <string name="migrate_found_saves">Saves found: %1$d</string>
+    <string name="migrate_found_conflicts">%1$d of those games already have a save in Lemon.</string>
+    <string name="migrate_found_keys">Your keys will be imported too (Lemon has none yet).</string>
+    <string name="migrate_found_firmware">Your firmware will be imported too (Lemon has none yet).</string>
+    <string name="migrate_replace">Replace Lemon saves</string>
+    <string name="migrate_keep">Keep Lemon saves</string>
+    <string name="migrate_import">Import</string>
+    <string name="migrating">Migrating</string>
+    <string name="migrate_done">Imported: %1$d · Kept from Lemon: %2$d · Failed: %3$d</string>
+    <string name="migrate_done_keys">Keys imported.</string>
+    <string name="migrate_done_firmware">Firmware imported.</string>
+    <string name="migrate_done_backup">The Lemon saves that were replaced are backed up in %1$s</string>
+    <string name="manage_save_data_description">Save data found. Please select an option below.</string>
+    <string name="import_save_warning">Import save data</string>
+    <string name="import_save_warning_description">This will overwrite all existing save data with the provided file. Are you sure that you want to continue?</string>
+    <string name="save_files_importing">Importing save files…</string>
+    <string name="save_files_exporting">Exporting save files…</string>
+    <string name="save_file_imported_success">Imported successfully</string>
+    <string name="save_file_invalid_zip_structure">Invalid save directory structure</string>
+    <string name="save_file_invalid_zip_structure_description">The first subfolder name must be the title ID of the game.</string>
+    <string name="install_firmware">Install firmware</string>
+    <string name="install_firmware_description">Firmware must be in a ZIP archive and is needed to boot some games</string>
+    <string name="firmware_installing">Installing firmware</string>
+    <string name="firmware_installed_failure">Firmware installation failed</string>
+    <string name="firmware_installed_failure_description">Make sure the firmware nca files are at the root of the zip and try again.</string>
+    <string name="firmware_uninstalled_failure">Firmware uninstallation failed</string>
+    <string name="share_log">Share debug logs</string>
+    <string name="share_log_description">Share Lemon\'s log file to debug issues</string>
+    <string name="share_log_missing">No log file found</string>
+    <string name="share_gpu_log">Share GPU logs</string>
+    <string name="share_gpu_log_description">Share Lemon\'s GPU log file to debug graphics issues</string>
+    <string name="share_gpu_log_missing">No GPU log file found</string>
+    <string name="share_crash_log">Share crash log</string>
+    <string name="share_crash_log_description">Share the last crash Lemon recorded to help report a bug</string>
+    <string name="share_crash_log_missing">No crash log found</string>
+    <string name="install_game_content">Install game content</string>
+    <string name="install_game_content_description">Install game updates or DLC</string>
+    <string name="installing_game_content">Installing content…</string>
+    <string name="install_game_content_failure">Error installing file(s) to NAND</string>
+    <string name="install_game_content_failure_description">Please ensure content(s) are valid and that the prod.keys file is installed.</string>
+    <string name="install_game_content_failure_base">Installation of base games isn\'t permitted in order to avoid possible conflicts.</string>
+    <string name="install_game_content_failed_count">%1$d installation error(s)</string>
+    <string name="install_game_content_success">Game content(s) installed successfully</string>
+    <string name="install_game_content_success_install">%1$d installed successfully</string>
+    <string name="install_game_content_success_overwrite">%1$d overwritten successfully</string>
+    <string name="install_game_content_help_link">https://yuzu-mirror.github.io/help/quickstart/#dumping-installed-updates</string>
+    <string name="custom_driver_not_supported">Custom drivers not supported</string>
+    <string name="custom_driver_not_supported_description">Custom driver loading isn\'t currently supported for this device.\nCheck this option again in the future to see if support was added!</string>
+    <string name="manage_lemon_data">Manage Lemon data</string>
+    <string name="manage_lemon_data_description">Import/export firmware, keys, user data, and more!</string>
+    <string name="game_folders">Game folders</string>
+    <string name="deep_scan">Deep scan</string>
+    <string name="add_game_folder">Add game folder</string>
+    <string name="folder_already_added">This folder was already added!</string>
+    <string name="game_folder_properties">Game folder properties</string>
+    <plurals name="saves_import_failed">
+        <item quantity="one">Failed to import %d save</item>
+        <item quantity="other">Failed to import %d saves</item>
+    </plurals>
+    <plurals name="saves_import_success">
+        <item quantity="one">Successfully imported %d save</item>
+        <item quantity="other">Successfully imported %d saves</item>
+    </plurals>
+    <string name="no_save_data_found">No save data found</string>
+    <string name="verify_installed_content">Verify installed content</string>
+    <string name="verify_installed_content_description">Checks all installed content for corruption</string>
+
+    <string name="keys_missing">Encryption keys are missing</string>
+    <string name="keys_missing_description">Firmware and retail games cannot be decrypted</string>
+    <string name="keys_outdated">Your keys are older than your firmware</string>
+    <string name="keys_outdated_description">The installed firmware needs newer keys than the ones you have, so games can stay stuck while loading or close a few seconds in. Install the prod.keys that match this firmware version, or install a firmware your keys support.</string>
+    <string name="keys_missing_help">https://yuzu-mirror.github.io/help/quickstart/#dumping-decryption-keys</string>
+
+    <string name="uninstall_firmware">Uninstall firmware</string>
+    <string name="uninstall_firmware_description">Uninstalling the firmware will remove it from the device and may affect game compatibility.</string>
+    <string name="firmware_uninstalling">Uninstalling firmware</string>
+    <string name="firmware_uninstalled_success">Firmware uninstalled successfully</string>
+
+
+    <string name="keys_failed">Failed to Install Keys</string>
+    <string name="keys_install_success">Keys successfully installed</string>
+    <string name="error_keys_copy_failed">One or more keys failed to copy.</string>
+    <string name="error_keys_invalid_filename">Verify your keys file has a .keys extension and try again.</string>
+    <string name="error_keys_failed_init">Keys failed to initialize. Check that your dumping tools are up to date and re-dump keys.</string>
+
+    <!-- Applet launcher strings -->
+    <string name="qlaunch_applet">Qlaunch</string>
+    <string name="qlaunch_description">Launch applications from the system home screen</string>
+    <string name="applets">Applet launcher</string>
+    <string name="applets_description">Launch system applets using installed firmware</string>
+    <string name="applets_error_firmware">Firmware not installed</string>
+    <string name="applets_error_applet">Applet not available</string>
+    <string name="applets_error_description"><![CDATA[Please ensure your <a href=\"https://yuzu-mirror.github.io/help/quickstart/#dumping-prodkeys-and-titlekeys\">prod.keys</a> file and <a href=\"https://yuzu-mirror.github.io/help/quickstart/#dumping-system-firmware\">firmware</a> are installed and try again.]]></string>
+    <string name="album_applet">Album</string>
+    <string name="album_applet_description">See images stored in the user screenshots folder with the system photo viewer</string>
+    <string name="mii_edit_applet">Mii edit</string>
+    <string name="mii_edit_applet_description">View and edit Miis with the system editor</string>
+    <string name="cabinet_applet">Cabinet</string>
+    <string name="cabinet_applet_description">Edit and delete data stored on amiibo</string>
+    <string name="cabinet_launcher">Cabinet launcher</string>
+    <string name="cabinet_nickname_and_owner">Nickname and owner settings</string>
+    <string name="cabinet_game_data_eraser">Game data eraser</string>
+    <string name="cabinet_restorer">Restorer</string>
+    <string name="cabinet_formatter">Formatter</string>
+
+    <!-- About screen strings -->
+    <string name="gaia_is_not_real">Gaia isn\'t real</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="about_app_description">An Android-only Nintendo Switch emulator built for Adreno GPUs</string>
+    <string name="contributors">Contributors</string>
+    <string name="contributors_description">The people and projects Lemon is built on</string>
+    <string name="team_lemon" translatable="false">Team Lemon</string>
+    <string name="team_lemon_members" translatable="false">Ghael · Seak · Sidgey · BitRanger · rcssf</string>
+    <string name="patrons_thanks">Thanks to our patrons, Gi4nnelli, Xaphiron, Seak, Overlord, Lucky-Kris, Xefir, Pieguy744 and Wiz, for supporting Lemon!</string>
+    <string name="team_link">https://lemon-emu.org/#team</string>
+    <string name="logo_credit">Logo designed by Madeleine, who made it for free and with endless patience. Thank you so much, Madeleine!</string>
+    <string name="contributors_link" translatable="false">https://github.com/Ghael-V/Lemon-Project#special-thanks</string>
+    <string name="licenses_description">Open-source projects that make Lemon possible</string>
+    <string name="build">Build</string>
+    <string name="user_data">User data</string>
+    <string name="user_data_description">Import/export all app data.\n\nWhen importing user data, all existing user data will be deleted!\n\nImporting data from Citron may cause issues. It\'s recommended to manually import all needed data.</string>
+    <string name="exporting_user_data">Exporting user data…</string>
+    <string name="importing_user_data">Importing user data…</string>
+    <string name="invalid_lemon_backup">Invalid Lemon backup</string>
+    <string name="user_data_export_success">User data exported successfully</string>
+    <string name="user_data_import_success">User data imported successfully</string>
+    <string name="user_data_export_cancelled">Export cancelled</string>
+    <string name="user_data_import_failed_description">Make sure the user data folders are at the root of the zip folder and contain a config file at config/config.ini and try again.</string>
+    <string name="github_link" translatable="false">https://github.com/Ghael-V/Lemon-Project</string>
+    <string name="github_link_button">GitHub (mirror)</string>
+    <string name="discord_link" translatable="false">https://discord.com/invite/PEE7Q5TVM5</string>
+    <string name="discord_link_button">Discord</string>
+    <string name="website_link" translatable="false">https://lemon-emu.org</string>
+    <string name="website_link_button">Website</string>
+    <string name="source_link" translatable="false">https://git.lemon-emu.org/lemon/Lemon-Project</string>
+    <string name="source_link_button">Source code</string>
+    <string name="guide_link">https://lemon-emu.org/guide.html</string>
+    <string name="guide_link_button">Settings guide</string>
+    <string name="faq_link">https://lemon-emu.org/faq.html</string>
+    <string name="faq_link_button">FAQ</string>
+    <string name="check_updates_now">Check for updates</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_none">No newer version found, or the update server could not be reached.</string>
+    <string name="update_open_page">Open download page</string>
+    <string name="whats_new_title">What\'s new in Lemon 1.7</string>
+    <string name="whats_new_body">• Lemon Online: play a game\'s local wireless mode with friends anywhere, over the internet. Open Online from the library or the in-game menu, create or join a room, and pick the game\'s local wireless play. No account: friends, invites and public rooms.\n• Recommended settings, in a game\'s properties: ask which settings suit that game on your device. You see every change first, and it is undone if the game does not start.\n• Bramble and other frontends can show a game\'s play time and screenshots, open its settings and copy its save after you allow it.\n• Lemon-Ade 0.0.9 built in: on Adreno 8xx handhelds with a portrait screen, far fewer interruptions while you play.\n• Secure connections check certificates again, except for the servers Nextendo redirects.</string>
+    <string name="whats_new_got_it">Got it</string>
+    <string name="whats_new_read_more">Read more</string>
+    <string name="whats_new_link">https://lemon-emu.org/#online</string>
+    <string name="lite_farewell_title">Lemon Lite is now part of Lemon</string>
+    <string name="lite_farewell_body">This is the last Lemon Lite. Its lighter settings are now Lemon\'s Speed mode (Settings › Mode), so there is no need for a separate app.\n\nInstall Lemon with the button below, then use \"Migrate from another emulator\" in Lemon\'s Settings to bring your saves, keys and firmware over. From now on, updates come as Lemon.</string>
+    <string name="lite_farewell_download">Download Lemon</string>
+    <string name="lite_farewell_link" translatable="false">https://git.lemon-emu.org/lemon/Lemon-Project/releases/latest</string>
+    <string name="join_discord_button">Join our Discord</string>
+    <string name="buymeacoffee_link" translatable="false">https://buymeacoffee.com/ghael</string>
+    <string name="buymeacoffee_link_button">Buy me a coffee</string>
+    <string name="kofi_link" translatable="false">https://ko-fi.com/LemonProject</string>
+    <string name="kofi_link_button">Ko-fi</string>
+
+    <!-- General settings strings -->
+    <string name="frame_limit_enable">Limit speed</string>
+    <string name="frame_limit_enable_description">Limits emulation speed to a specified percentage of normal speed.</string>
+    <string name="frame_limit_slider">Limit speed percent</string>
+    <string name="frame_limit_slider_description">Specifies the percentage to limit emulation speed. 100% is the normal speed. Values higher or lower will increase or decrease the speed limit.</string>
+    <string name="turbo_speed_limit">Turbo speed</string>
+    <string name="turbo_speed_limit_description">When Turbo Mode is enabled, emulation will run at this speed.</string>
+    <string name="slow_speed_limit">Slow speed</string>
+    <string name="slow_speed_limit_description">When Slow Mode is enabled, emulation will run at this speed.</string>
+    <string name="cpu_backend">CPU backend</string>
+    <string name="cpu_accuracy">CPU accuracy</string>
+    <string name="value_with_units">%1$s%2$s</string>
+
+    <string name="program_args">Homebrew Args</string>
+    <string name="program_args_description">Command-line arguments passed to homebrew at launch (e.g. -noglsl).</string>
+
+    <!-- System settings strings -->
+    <string name="device_name">Device name</string>
+    <string name="use_docked_mode">Docked Mode</string>
+    <string name="use_docked_mode_description">Increases resolution, decreasing performance. Handheld Mode is used when disabled, lowering resolution and increasing performance.</string>
+    <string name="emulated_region">Emulated region</string>
+    <string name="emulated_language">Emulated language</string>
+    <string name="select_rtc_date">Select RTC date</string>
+    <string name="select_rtc_time">Select RTC time</string>
+    <string name="use_custom_rtc">Custom RTC</string>
+    <string name="use_custom_rtc_description">Allows you to set a custom real-time clock separate from your current system time.</string>
+    <string name="set_custom_rtc">Set custom RTC</string>
+
+    <!-- CPU -->
+    <string name="fast_cpu_time">CPU Clocks</string>
+    <string name="fast_cpu_time_description">Raises the clock the emulated CPU reports, which removes some FPS limiters. Weaker CPUs may see reduced performance, and certain games may behave improperly.</string>
+    <string name="custom_cpu_ticks">Custom CPU Ticks</string>
+    <string name="custom_cpu_ticks_description">Set a custom value of CPU ticks. Higher values can increase performance, but may also cause the game to freeze. A range of 77–21000 is recommended.</string>
+    <string name="cpu_ticks">Ticks</string>
+    <string name="memory_layout">Memory Layout</string>
+    <string name="memory_layout_description">(EXPERIMENTAL) Change the emulated memory layout. This setting will not increase performance, but may help with games utilizing high resolutions via mods. Do not use on phones with 8GB of RAM or less. Only works on the Dynarmic (JIT) backend.</string>
+
+    <string name="generate">Generate</string>
+
+    <!-- Network settings strings -->
+    <string name="web_token">Web Token</string>
+    <string name="web_token_description">Web token used for creating public lobbies. It is a 48-character string containing only lowercase a-z.</string>
+    <string name="web_username">Web Username</string>
+    <string name="web_username_description">Username to be shown in multiplayer lobbies. It must be 4–20 characters, containing only alphanumeric characters, dashes, periods, underscores, and spaces.</string>
+    <string name="network">Network</string>
+
+    <!-- Graphics settings strings -->
+    <string name="renderer_resolution">Resolution (Handheld/Docked)</string>
+    <string name="renderer_vsync">VSync mode</string>
+    <string name="renderer_scaling_filter">Window adapting filter</string>
+    <string name="fsr_sharpness">FSR/SGSR sharpness</string>
+    <string name="fsr_sharpness_description">Determines how sharpened the image will look while using FSR or SGSR filters</string>
+    <string name="renderer_anti_aliasing">Anti-aliasing method</string>
+
+
+    <string name="advanced">Advanced</string>
+
+    <string name="renderer_accuracy">GPU Mode</string>
+    <string name="renderer_accuracy_description">Controls the GPU emulation mode. Most games render fine with Fast, but Accurate is still required for some. Particles tend to only render correctly with Accurate mode.</string>
+    <string name="dma_accuracy">DMA Accuracy</string>
+    <string name="dma_accuracy_description">Controls the DMA precision accuracy. Safe precision can fix issues in some games, but it can also impact performance in some cases. If unsure, leave this on Default.</string>
+    <string name="anisotropic_filtering">Anisotropic filtering</string>
+    <string name="anisotropic_filtering_description">Improves the quality of textures when viewed at oblique angles</string>
+    <string name="vram_usage_mode">VRAM Usage Mode</string>
+    <string name="vram_usage_mode_description">Control how aggressively the emulator allocates and frees GPU memory.</string>
+    <string name="accelerate_astc">ASTC Decoding Method</string>
+    <string name="accelerate_astc_description">Pick how ASTC-compressed textures are decoded for rendering: CPU (slow, safe), GPU (fast, recommended), or CPU Async (no stutters, may cause issues)</string>
+
+    <string name="bcn_astc_recompression">Recompress BCn textures</string>
+    <string name="bcn_astc_recompression_description">On GPUs without BCn support (Mali, Xclipse), stores BC1, BC2, BC3 and BC7 textures as ASTC, and BC4 and BC5 as EAC, instead of uncompressed. Uses 2 to 8 times less memory in games that rely on them; fine details can look slightly softer. It does nothing on GPUs that support BCn.</string>
+    <string name="sync_memory_operations">Sync Memory Operations</string>
+    <string name="sync_memory_operations_description">Ensures data consistency between compute and memory operations. This option should fix issues in some games, but may also reduce performance in some cases. Unreal Engine 4 games often see the most significant changes thereof.</string>
+    <string name="use_disk_shader_cache">Disk shader cache</string>
+    <string name="use_disk_shader_cache_description">Reduces stuttering by locally storing and loading generated shaders.</string>
+    <string name="gpu_fence_immediate">Immediate GPU fences</string>
+    <string name="gpu_fence_immediate_description">For advanced users. Tells the game its GPU work is done as soon as it is queued, without waiting for the GPU. Can raise FPS in some games, but others flicker or show broken objects. Turn it on only for the game that needs it, from its own settings.</string>
+    <string name="renderer_force_max_clock">Force maximum clocks (Adreno only)</string>
+    <string name="renderer_force_max_clock_description">Forces the GPU to run at the maximum possible clocks (thermal constraints will still be applied).</string>
+    <string name="renderer_asynchronous_gpu_emulation">GPU async emulation</string>
+    <string name="renderer_asynchronous_gpu_emulation_description">This hack can increase performance by running GPU emulation asynchronously at the cost of graphical issues and increased crash rates by timing-related operations.</string>
+    <string name="renderer_async_presentation">Asynchronous presentation</string>
+    <string name="renderer_async_presentation_description">This hack can increase performance by moving presentation to a separate CPU thread at the cost of graphical issues.</string>
+    <string name="enable_buffer_history">Enable buffer history</string>
+    <string name="enable_buffer_history_description">Enables access to previous buffer states. This option may improve rendering quality and performance consistency in some games.</string>
+    <string name="enable_gpu_buffer_readback">Enable GPU Buffer Readback</string>
+    <string name="enable_gpu_buffer_readback_description">Preserves GPU-modified buffer data by reading it back before uploads. Some games require this to render certain effects properly. May cause issues if the hardware cannot handle the additional workload.</string>
+    <string name="use_optimized_vertex_buffers">Optimized Vertex Buffers</string>
+    <string name="use_optimized_vertex_buffers_description">Enables optimized vertex buffer binding for improved performance. Requires Mesa 26.0+ Turnip drivers/ QCOM drivers. Will crash on older Turnip drivers (25.3 and below).</string>
+
+    <string name="hacks">Hacks</string>
+
+    <string name="fast_gpu_time">GPU Clocks</string>
+    <string name="fast_gpu_time_description">Makes the game believe GPU work finishes faster than it does, so it stops lowering resolution and render distance to fit the Switch\'s clocks.</string>
+    <string name="skip_cpu_inner_invalidation">Skip CPU Inner Invalidation</string>
+    <string name="skip_cpu_inner_invalidation_description">Skips certain CPU-side cache invalidations during memory updates, reducing CPU usage and improving it\'s performance. This may cause glitches or crashes on some games.</string>
+    <string name="fix_bloom_effects">Fix Bloom Effects</string>
+    <string name="fix_bloom_effects_description">Reduces bloom blur in LA/EOW (Adreno A6XX - A7XX/ Turnip), removes bloom in Burnout. Warning: may cause graphical artifacts in other games.</string>
+    <string name="emulate_bgr565">Emulate BGR565</string>
+    <string name="emulate_bgr565_description">Fixes problems with inverted colors in games or strange artifacts or strange shadows.</string>
+    <string name="rescale_hack">Enable Legacy Rescale Pass</string>
+    <string name="rescale_hack_description">Enables a legacy handling for the rescale configuration pass for games by using a quick rescale path</string>
+    <string name="renderer_asynchronous_shaders">Use asynchronous shaders</string>
+    <string name="renderer_asynchronous_shaders_description">Compiles shaders asynchronously. This may reduce stutters but may also introduce glitches.</string>
+    <string name="gpu_unswizzle_settings">GPU Unswizzle Settings</string>
+    <string name="gpu_unswizzle_settings_description">Configure GPU-based texture unswizzling parameters or disable it entirely. Adjust these settings to balance performance and texture loading quality.</string>
+    <string name="gpu_unswizzle_enable">Enable GPU Unswizzle</string>
+    <string name="gpu_unswizzle_disabled">Disabled</string>
+    <string name="gpu_unswizzle_texture_size">GPU Unswizzle Max Texture Size</string>
+    <string name="gpu_unswizzle_texture_size_description">Sets the maximum size (MB) for GPU-based texture unswizzling. While the GPU is faster for medium and large textures, the CPU may be more efficient for very small ones. Adjust this to find the balance between GPU acceleration and CPU overhead.</string>
+    <string name="gpu_unswizzle_stream_size">GPU Unswizzle Stream Size</string>
+    <string name="gpu_unswizzle_stream_size_description">Sets the data limit per frame for unswizzling large textures. Higher values speed up texture loading at the cost of higher frame latency; lower values reduce GPU overhead but may cause visible texture pop-in.</string>
+    <string name="gpu_unswizzle_chunk_size">GPU Unswizzle Chunk Size</string>
+    <string name="gpu_unswizzle_chunk_size_description">Defines the number of depth slices processed per batch for 3D textures. Increasing this improves throughput efficiency on powerful GPUs but may cause stuttering or driver timeouts on weaker hardware.</string>
+    <string name="gpu_unswizzle_default_button">Default</string>
+
+
+    <string name="extensions">Extensions</string>
+
+    <string name="dyna_state">Extended Dynamic State</string>
+    <string name="dyna_state_description">Controls the number of features that can be used in ExtendedDynamicState (EDS). The higher value will allow to reduce the amount of pipeline compilations based on the dynamic state supported by driver.</string>
+    <string name="disabled">Disabled</string>
+    <string name="vertex_input_dynamic_state">Vertex Input Dynamic State</string>
+    <string name="vertex_input_dynamic_state_description">Enabling this feature allows for more flexible vertex input handling, potentially reducing pipeline compilation time in vertex/buffer.</string>
+    <string name="sample_shading_fraction">Sample Shading</string>
+    <string name="sample_shading_fraction_description">Allows the fragment shader to execute per sample in a multi-sampled fragment instead once per fragment. Improves graphics quality at the cost of some performance.</string>
+
+
+    <string name="display">Display</string>
+
+    <string name="renderer_screen_layout">Orientation</string>
+    <string name="renderer_aspect_ratio">Aspect ratio</string>
+    <string name="renderer_aspect_ratio_description">To get rid of the side bars, choose \"Fill the screen\". Games draw a 16:9 picture, so it gets stretched unless you install the game\'s widescreen mod.</string>
+    <string name="vertical_alignment">Vertical alignment</string>
+    <string name="picture_in_picture">Picture in Picture</string>
+    <string name="picture_in_picture_description">Minimize window when placed in the background</string>
+
+    <string name="warning_resolution">Resolution scaling to 2x or higher is known to cause issues, and may result in significant slowdowns of your device.</string>
+
+    <!-- Debug settings strings -->
+    <string name="cpu">CPU</string>
+    <string name="clocks">Clocks</string>
+    <string name="use_auto_stub">Use Auto Stub</string>
+    <string name="use_auto_stub_description">Automatically stub missing services and functions. This may improve compatibility but can cause crashes and stability issues.</string>
+
+    <string name="gpu">GPU</string>
+    <string name="renderer_api">API</string>
+    <string name="renderer_debug">Graphics debugging</string>
+    <string name="renderer_debug_description">Sets the graphics API to a slow debugging mode.</string>
+    <string name="patch_old_qcom_drivers">BCn Texture Patching</string>
+    <string name="patch_old_qcom_drivers_description">Override automatic BCn texture format detection on Adreno GPUs. Normally auto-detected based on Android version (enabled on API 28+).</string>
+    <string name="fastmem">Fastmem</string>
+
+    <string name="log">Logging</string>
+    <string name="flush_by_line">Flush debug logs by line</string>
+    <string name="flush_by_line_description">Flushes debugging logs on each line written, making debugging easier in cases of crashing or freezing.</string>
+    <string name="extended_logging">Enable extended logging</string>
+    <string name="extended_logging_description">Increases the maximum log file size from 100 MiB to 1 GiB.</string>
+    <string name="log_filter">Log filter</string>
+    <string name="log_filter_description">Controls Lemon\'s log categories. Example: *:Info Service.LM:Debug</string>
+
+    <!-- GPU Logging strings -->
+    <string name="gpu_logging_header">GPU Logging</string>
+    <string name="gpu_log_level">Log Level</string>
+    <string name="gpu_log_level_description">Detail level for GPU logs (higher = more detail, more overhead)</string>
+    <string name="gpu_log_vulkan_calls">Log Vulkan API Calls</string>
+    <string name="gpu_log_vulkan_calls_description">Track all Vulkan API calls in ring buffer</string>
+    <string name="gpu_log_shader_dumps">Dump SPIR-V Shaders</string>
+    <string name="gpu_log_shader_dumps_description">Save recompiled SPIR-V binaries (.spv) to dump folder. Inspect with spirv-dis/spirv-cross/spirv-val.</string>
+    <string name="dump_guest_shaders">Dump Guest (Maxwell) Shaders</string>
+    <string name="dump_guest_shaders_description">Save Maxwell guest shader bytecode files (*.ash) to dump folder. Inspect with nvdisasm.</string>
+    <string name="dump_macros">Dump Maxwell Macros</string>
+    <string name="dump_macros_description">Save Maxwell macro program files (*.macro) to dump folder. Inspect with envydis.</string>
+    <string name="gpu_log_memory_tracking">Track GPU Memory</string>
+    <string name="gpu_log_memory_tracking_description">Monitor GPU memory allocations and deallocations</string>
+    <string name="gpu_log_driver_debug">Driver Debug Info</string>
+    <string name="gpu_log_driver_debug_description">Capture driver-specific debug information (Turnip breadcrumbs, etc.)</string>
+    <string name="gpu_log_ring_buffer_size">Ring Buffer Size</string>
+    <string name="gpu_log_ring_buffer_size_description">Number of recent Vulkan calls to track (default: 512)</string>
+    <string name="gpu_log_ring_buffer_size_hint">64 to 4096 entries</string>
+
+    <string name="general">General</string>
+
+    <!-- Audio settings strings -->
+    <string name="audio_output_engine">Output engine</string>
+    <string name="audio_volume">Volume</string>
+    <string name="audio_volume_description">Specifies the volume of audio output.</string>
+
+    <!-- Input strings -->
+    <string name="buttons">Buttons</string>
+    <string name="button_a" translatable="false">A</string>
+    <string name="button_b" translatable="false">B</string>
+    <string name="button_x" translatable="false">X</string>
+    <string name="button_y" translatable="false">Y</string>
+    <string name="button_plus">Plus</string>
+    <string name="button_minus">Minus</string>
+    <string name="button_home">Home</string>
+    <string name="button_capture">Capture</string>
+    <string name="start_pause">Start/Pause</string>
+    <string name="dpad">D-Pad</string>
+    <string name="up">Up</string>
+    <string name="down">Down</string>
+    <string name="left">Left</string>
+    <string name="right">Right</string>
+    <string name="left_stick">Left stick</string>
+    <string name="control_stick">Control stick</string>
+    <string name="right_stick">Right stick</string>
+    <string name="c_stick">C-Stick</string>
+    <string name="pressed">Pressed</string>
+    <string name="range">Range</string>
+    <string name="deadzone">Deadzone</string>
+    <string name="modifier">Modifier</string>
+    <string name="modifier_range">Modifier range</string>
+    <string name="triggers">Triggers</string>
+    <string name="button_l" translatable="false">L</string>
+    <string name="button_r" translatable="false">R</string>
+    <string name="button_zl" translatable="false">ZL</string>
+    <string name="button_zr" translatable="false">ZR</string>
+    <string name="button_sl_left">Left SL</string>
+    <string name="button_sr_left">Left SR</string>
+    <string name="button_sl_right">Right SL</string>
+    <string name="button_sr_right">Right SR</string>
+    <string name="button_z" translatable="false">Z</string>
+    <string name="invalid">Invalid</string>
+    <string name="not_set">Not set</string>
+    <string name="unknown">Unknown</string>
+    <string name="qualified_hat">%1$s%2$s%3$sHat %4$s</string>
+    <string name="qualified_button_stick_axis">%1$s%2$s%3$sAxis %4$s</string>
+    <string name="qualified_button">%1$s%2$s%3$sButton %4$s</string>
+    <string name="qualified_axis">Axis %1$s%2$s</string>
+    <string name="unused">Unused</string>
+    <string name="input_mapping_filter">Input mapping filter</string>
+    <string name="input_mapping_filter_description">Select a device to filter mapping inputs</string>
+    <string name="auto_map">Auto-map a controller</string>
+    <string name="auto_map_description">Select a device to attempt auto-mapping</string>
+    <string name="attempted_auto_map">Attempted auto-map with %1$s</string>
+    <string name="controller_type">Controller type</string>
+    <string name="pro_controller">Pro Controller</string>
+    <string name="handheld">Handheld</string>
+    <string name="dual_joycons">Dual Joycons</string>
+    <string name="left_joycon">Left Joycon</string>
+    <string name="right_joycon">Right Joycon</string>
+    <string name="gamecube_controller">GameCube Controller</string>
+    <string name="invert_axis">Invert axis</string>
+    <string name="invert_button">Invert button</string>
+    <string name="toggle_button">Toggle button</string>
+    <string name="turbo_button">Turbo button</string>
+    <string name="set_threshold">Set threshold</string>
+    <string name="toggle_axis">Toggle axis</string>
+    <string name="connected">Connected</string>
+    <string name="use_system_vibrator">Use system vibrator</string>
+    <string name="input_overlay">Input overlay</string>
+    <string name="vibration">Vibration</string>
+    <string name="vibration_strength">Vibration strength</string>
+    <string name="profile">Profile</string>
+    <string name="create_new_profile">Create new profile</string>
+    <string name="enter_profile_name">Enter profile name</string>
+    <string name="profile_name_already_exists">Profile name already exists</string>
+    <string name="invalid_profile_name">Invalid profile name</string>
+    <string name="use_global_input_configuration">Use global input configuration</string>
+    <string name="player_num_profile">Player %d profile</string>
+    <string name="delete_input_profile">Delete input profile</string>
+    <string name="delete_input_profile_description">Are you sure that you want to delete this profile? This is not recoverable.</string>
+    <string name="stick_map_description">Move a stick left and then up or press a button</string>
+    <string name="button_map_description">Press a button or move a trigger/stick</string>
+    <string name="map_dpad_direction">Map to D-Pad %1$s</string>
+    <string name="map_control">Map to %1$s</string>
+    <string name="failed_to_load_profile">Failed to load profile</string>
+    <string name="failed_to_save_profile">Failed to save profile</string>
+    <string name="reset_mapping">Reset mappings</string>
+    <string name="reset_mapping_description">Are you sure that you want to reset all mappings for this controller to default? This cannot be undone.</string>
+
+    <!-- Miscellaneous -->
+    <string name="slider_default">Default</string>
+    <string name="default_string">Default</string>
+    <string name="setting_choice_default">%1$s (default)</string>
+    <string name="loading">Loading…</string>
+    <string name="shutting_down">Shutting down…</string>
+    <string name="reset_setting_confirmation">Do you want to reset this setting back to its default value?</string>
+    <string name="reset_to_default">Reset to default</string>
+    <string name="reset_to_default_description">Resets all advanced settings</string>
+    <string name="reset_all_settings">Reset all settings?</string>
+    <string name="reset_all_settings_description">All advanced settings will be reset to their default configuration. This can not be undone.</string>
+    <string name="settings_reset">Settings reset</string>
+    <string name="reset_everything">Reset all settings</string>
+    <string name="reset_everything_description">Back to the default values of a fresh install</string>
+    <string name="reset_everything_dialog_description">Every setting goes back to the value a fresh install of Lemon has: graphics, system, controls and button mappings, audio, the on-screen controller layout and the app options. Anything you tuned yourself, such as resolution, GPU mode or the graphics driver, goes back to the default. Your game folders, storage locations, keys, firmware and saves are kept. This can not be undone.</string>
+    <string name="reset_everything_delete_game_settings">Also delete the custom settings of every game</string>
+    <string name="reset_everything_delete_game_settings_hint">Each game goes back to the general settings. This also removes its own controller layout and which of its updates, DLC and mods were switched off.</string>
+    <string name="reset_everything_confirm">Reset</string>
+    <string name="settings_reset_everything">All settings have been reset</string>
+    <string name="reset_everything_failed">Could not reset the settings</string>
+    <string name="reset_game_settings">Reset this game\'s settings</string>
+    <string name="reset_game_settings_description">Back to the general settings</string>
+    <string name="reset_game_settings_question">Reset this game\'s settings?</string>
+    <string name="reset_game_settings_dialog_description">The custom settings of this game are removed and it uses the general settings again. This can not be undone.</string>
+    <string name="close">Close</string>
+    <string name="learn_more">Learn more</string>
+    <string name="auto">Auto</string>
+    <string name="submit">Submit</string>
+    <string name="string_null">Null</string>
+    <string name="string_import">Import</string>
+    <string name="export">Export</string>
+    <string name="export_failed">Export failed</string>
+    <string name="import_failed">Import failed</string>
+    <string name="cancelling">Cancelling</string>
+    <string name="install">Install</string>
+    <string name="fetch">Fetch</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="import_success">Imported successfully</string>
+    <string name="export_success">Exported successfully</string>
+    <string name="start">Start</string>
+    <string name="global">Global</string>
+    <string name="custom">Custom</string>
+    <string name="import_complete">Import complete</string>
+    <string name="use_global_setting">Use global setting</string>
+    <string name="operation_completed_successfully">The operation completed successfully</string>
+    <string name="confirm">Confirm</string>
+    <string name="load">Load</string>
+    <string name="save">Save</string>
+
+    <!-- GPU driver installation -->
+    <string name="select_gpu_driver_default">Default</string>
+    <string name="select_gpu_driver_error">Invalid driver selected</string>
+    <string name="driver_already_installed">Driver already installed</string>
+    <string name="installed_label">%1$s (Installed)</string>
+    <string name="system_gpu_driver">System GPU driver</string>
+    <string name="bundled_driver_reverted_title">Switched back to the system GPU driver</string>
+    <string name="bundled_driver_reverted_description">The built-in Lemon-Ade driver closed the app before the game could show anything, so Lemon went back to your device\'s system driver. You can pick another driver in Settings &gt; GPU driver manager.</string>
+    <string name="installing_driver">Installing driver…</string>
+
+    <!-- GPU driver fetcher -->
+    <string name="show_releases">Show Releases</string>
+    <string name="failed_to_fetch">Failed to fetch</string>
+    <string name="error_during_fetch">Error during Fetch</string>
+    <string name="show_downloads">Show Downloads</string>
+    <string name="hide_downloads">Hide Downloads</string>
+    <string name="failed_cache_dir">Cache directory unavailable</string>
+    <string name="empty_response_body">Empty response body</string>
+    <string name="successfully_installed">%1$s Successfully Installed</string>
+    <string name="driver_failed_title">Driver installation failed</string>
+    <string name="failed_install_driver">Failed to install %1$s driver, does your system support it?</string>
+    <string name="driver_empty">Downloaded driver is empty, check your internet</string>
+    <string name="downloading">Downloading…</string>
+    <string name="installing">Installing…</string>
+    <string name="latest">Latest</string>
+    <string name="recommended_driver">Recommended Driver:</string>
+    <string name="install_recommended_driver">Install recommended driver</string>
+    <string name="no_recommended_driver_available">No recommended driver found for this GPU yet</string>
+    <string name="performance_preset">Mode</string>
+    <string name="performance_preset_description">Speed, Normal or Quality: the whole emulator set up in one tap</string>
+    <string name="adaptive_performance">Adaptive performance</string>
+    <string name="adaptive_performance_description">Automatically lowers graphics settings if the device overheats or can\'t keep up, and notifies you when it does</string>
+    <string name="thermal_throttle_applied">Device is running hot - switched to Speed mode</string>
+    <string name="perf_throttle_applied">Performance is low - switched to Speed mode</string>
+    <string name="adaptive_performance_notif_title">Lemon reduced graphics settings</string>
+    <string name="adaptive_performance_notif_thermal_text">Your device got too hot, so Lemon switched to Speed mode. Tap to open Settings if you\'d like to turn this off.</string>
+    <string name="adaptive_performance_notif_perf_text">This game was running well below full speed, so Lemon switched to Speed mode. Tap to open Settings if you\'d like to turn this off.</string>
+    <string name="enabled">Enabled</string>
+    <string name="preset_speed">Speed</string>
+    <string name="preset_speed_description">Lighter settings for less powerful devices</string>
+    <string name="preset_normal">Normal</string>
+    <string name="preset_normal_description">The default settings</string>
+    <string name="preset_quality">Quality</string>
+    <string name="preset_quality_description">A sharper image for powerful devices</string>
+    <string name="preset_custom">Custom</string>
+    <string name="preset_applied">%1$s mode applied</string>
+    <string name="preset_applied_per_game">%1$s mode applied for this game</string>
+    <string name="gpu_model">GPU Model</string>
+    <string name="unsupported_gpu">Unsupported GPU</string>
+    <string name="unsupported_gpu_warning">Your GPU does not support driver injection. Attempting to set custom drivers is not recommended.</string>
+
+    <!-- Preferences Screen -->
+    <string name="preferences_settings">Settings</string>
+    <string name="preferences_system">System</string>
+    <string name="preferences_system_description">Docked mode, region, language</string>
+    <string name="preferences_graphics">Graphics</string>
+    <string name="preferences_graphics_description">Accuracy level, resolution, shader cache</string>
+    <string name="quick_settings">Quick Settings</string>
+    <string name="enable_quick_settings">Enable Quick Settings</string>
+    <string name="enable_quick_settings_description">Allow access to quick settings menu via swipe and menu button</string>
+    <string name="preferences_audio">Audio</string>
+    <string name="preferences_audio_description">Output engine, volume</string>
+    <string name="preferences_controls">Controls</string>
+    <string name="preferences_controls_description">Map controller input</string>
+    <string name="preferences_player">Player %d</string>
+    <string name="preferences_debug">Debug</string>
+    <string name="preferences_debug_description">CPU/GPU debugging, graphics API, fastmem</string>
+    <string name="preferences_custom_paths">Custom Paths</string>
+    <string name="preferences_custom_paths_description">Save data directory</string>
+
+    <!-- Custom Paths settings -->
+    <string name="custom_save_directory">Save Data Directory</string>
+    <string name="custom_save_directory_description">Set a custom path for save data storage</string>
+    <string name="reset_to_nand">Reset to Default</string>
+    <string name="migrate_save_data">Migrate Save Data</string>
+    <string name="migrate_save_data_question">Do you want to migrate existing save data to the new location?</string>
+    <string name="save_migration_complete">Save data migrated successfully</string>
+    <string name="save_migration_failed">Save data migration failed</string>
+    <string name="save_directory_set">Save directory set</string>
+    <string name="destination_has_saves">The destination already contains data. Do you want to overwrite it?</string>
+    <string name="all_files_permission_required">All Files Access permission is required for custom paths</string>
+    <string name="grant_permission">Grant Permission</string>
+    <string name="custom_nand_directory">NAND Directory</string>
+    <string name="custom_nand_directory_description">Set a custom path for NAND storage</string>
+    <string name="nand_migration">Move installed content</string>
+    <string name="nand_migration_question">Copy the firmware, updates, DLC and saves to the new folder? If you skip this, Lemon will not find them there.</string>
+    <string name="nand_migration_replace_question">The new folder already has content. Copy the firmware, updates, DLC and saves there? Files with the same name will be replaced.</string>
+    <string name="nand_migration_copying">Copying content</string>
+    <string name="nand_migration_no_space">Not enough free space: %1$s needed, %2$s available</string>
+    <string name="nand_migration_failed">The content could not be copied and the folder has not changed. Cards formatted as FAT32 can not hold files over 4 GB, exFAT can.</string>
+    <string name="nand_migration_game_running">Close the game before changing this folder</string>
+    <string name="nand_migration_free_space">Free up space</string>
+    <string name="nand_migration_free_space_question">The content is now in the new folder. Delete the old copy to free up %1$s?</string>
+    <string name="nand_migration_keep">Keep</string>
+    <string name="nand_migration_done">Content moved</string>
+    <string name="custom_sdmc_directory">SD Card Directory</string>
+    <string name="custom_sdmc_directory_description">Set a custom path for virtual SD card storage</string>
+    <string name="path_set">Path set successfully</string>
+    <string name="skip_migration">Skip</string>
+
+    <!-- Game properties -->
+    <string name="info">Info</string>
+    <string name="info_description">Program ID, developer, version</string>
+    <string name="per_game_settings">Per-game settings</string>
+    <string name="add_to_favorites">Add to favorites</string>
+    <string name="remove_from_favorites">Remove from favorites</string>
+    <string name="add_to_home_screen">Add to Home Screen</string>
+    <string name="widget_description">Launch your most recently played game</string>
+    <string name="widget_no_recent_game">Open Lemon</string>
+    <string name="widget_game_icon_desc">Game icon</string>
+    <string name="per_game_settings_description">Edit settings specific to this game</string>
+    <string name="launch_options">Launch config</string>
+    <string name="path">Path</string>
+    <string name="program_id">Program ID</string>
+    <string name="developer">Developer</string>
+    <string name="version">Version</string>
+    <string name="copy_details">Copy details</string>
+    <string name="add_ons">Add-ons</string>
+    <string name="add_ons_description">Toggle mods, updates and DLC</string>
+    <string name="playtime">Playtime:</string>
+    <string name="reset_playtime">Clear Playtime</string>
+    <string name="reset_playtime_description">Reset the current game\'s playtime back to 0 seconds</string>
+    <string name="reset_playtime_warning_description">This will clear the current game\'s playtime data. Are you sure?</string>
+    <string name="playtime_reset_successfully">Playtime has been reset</string>
+    <string name="edit_playtime">Edit Playtime</string>
+    <string name="hours">Hours</string>
+    <string name="minutes">Minutes</string>
+    <string name="hours_abbr">h</string>
+    <string name="minutes_abbr">m</string>
+    <string name="seconds_abbr">s</string>
+    <string name="hours_must_be_between_0_and_9999">Hours must be between 0 and 9999</string>
+    <string name="minutes_must_be_between_0_and_59">Minutes must be between 0 and 59</string>
+    <string name="seconds_must_be_between_0_and_59">Seconds must be between 0 and 59</string>
+    <string name="playtime_updated_successfully">Playtime updated successfully</string>
+    <string name="game_never_played">Never played</string>
+    <string name="game_last_played">Last played %1$s</string>
+    <plurals name="game_sessions_count">
+        <item quantity="one">%d session</item>
+        <item quantity="other">%d sessions</item>
+    </plurals>
+    <string name="statistics">Statistics</string>
+    <string name="statistics_summary_games">%d games in your library</string>
+    <string name="statistics_summary_playtime">%s played in total</string>
+    <string name="statistics_sort_by">Sort by</string>
+    <string name="statistics_sort_playtime">Playtime</string>
+    <string name="statistics_sort_last_played">Last played</string>
+    <string name="statistics_sort_sessions">Sessions played</string>
+    <string name="clear_shader_cache">Clear shader cache</string>
+    <string name="clear_shader_cache_description">Removes all shaders built while playing this game</string>
+    <string name="clear_shader_cache_warning_description">You will experience more stuttering as the shader cache regenerates</string>
+    <string name="cleared_shaders_successfully">Cleared shaders successfully</string>
+    <string name="driver_shader_wipe_dialog_title">Shaders Cleared</string>
+    <string name="driver_shader_wipe_dialog_message">Lemon has cleared this game\'s shader cache, as it does whenever its GPU driver changes: shaders built by another driver can crash the game or draw it wrong. Expect some stutter while they are built again.</string>
+    <string name="addons_game">Addons: %1$s</string>
+    <string name="save_data">Save data</string>
+    <string name="save_data_description">Manage save data specific to this game</string>
+    <string name="delete_save_data">Delete save data</string>
+    <string name="delete_save_data_description">Removes all save data specific to this game</string>
+    <string name="delete_save_data_warning_description">This irrecoverably removes all of this game\'s save data. Are you sure you want to continue?</string>
+    <string name="save_data_deleted_successfully">Save data deleted successfully</string>
+    <string name="select_content_type">Content type</string>
+    <string name="updates_and_dlc">Updates and DLC</string>
+    <string name="mods_and_cheats">Mods and cheats</string>
+    <string name="addon_notice">Important addon notice</string>
+    <!-- \"cheats/" "romfs/" and \"exefs/ should not be translated -->
+    <string name="addon_notice_description">In order to install mods and cheats, you must select a folder that contains a cheats/, romfs/, or exefs/ directory. We can\'t verify if these will be compatible with your game so be careful!</string>
+    <string name="invalid_directory">Invalid directory</string>
+    <!-- \"cheats/" "romfs/" and \"exefs/ should not be translated -->
+    <string name="invalid_directory_description">Please make sure that the directory you selected contains a cheats/, romfs/, or exefs/ folder and try again.</string>
+    <string name="addon_installed_successfully">Addon installed successfully</string>
+    <string name="verifying_content">Verifying content…</string>
+    <string name="content_install_notice">Content install notice</string>
+    <string name="content_install_notice_description">The content that you selected does not match this game.\nInstall anyway?</string>
+    <string name="confirm_uninstall">Confirm uninstall</string>
+    <string name="confirm_uninstall_description">Are you sure you want to uninstall this addon?</string>
+    <string name="verify_integrity">Verify integrity</string>
+    <string name="verifying">Verifying...</string>
+    <string name="verify_success">Integrity verification succeeded!</string>
+    <string name="verify_failure">Integrity verification failed!</string>
+    <string name="verify_failure_description">File contents may be corrupt</string>
+    <string name="verify_no_result">Integrity verification couldn\'t be performed</string>
+    <string name="verify_no_result_description">File contents were not checked for validity</string>
+    <string name="verification_failed_for">Verification failed for the following files:\n%1$s</string>
+    <string name="share_game_settings">Share Config</string>
+    <string name="import_config">Import Config</string>
+    <string name="export_config">Export Config</string>
+    <string name="share_config_failed">Failed to share configuration file</string>
+
+    <!-- ROM loading errors -->
+    <string name="loader_error_encrypted">Your ROM is encrypted</string>
+    <string name="loader_error_encrypted_roms_description"><![CDATA[Please follow the guides to redump your <a href=\"https://yuzu-mirror.github.io/help/quickstart/#dumping-physical-titles-game-cards\">game cartridges</a> or <a href=\"https://yuzu-mirror.github.io/help/quickstart/#dumping-digital-titles-eshop\">installed titles</a>.]]></string>
+    <string name="loader_error_encrypted_keys_description"><![CDATA[Please ensure your <a href=\"https://yuzu-mirror.github.io/help/quickstart/#dumping-prodkeys-and-titlekeys\">prod.keys</a> file is installed so that games can be decrypted.]]></string>
+    <string name="loader_error_video_core">An error occurred initializing the video core</string>
+    <string name="loader_error_video_core_description">This is usually caused by an incompatible GPU driver. Installing a custom GPU driver may resolve this problem.</string>
+    <string name="loader_error_file_not_found">ROM file does not exist</string>
+
+    <string name="loader_requires_firmware">Game Requires Firmware</string>
+    <string name="loader_requires_firmware_description"><![CDATA[This game may require firmware to function properly, and you don\'t have any installed. Please install firmware before launching, or press \"OK\" to launch anyways.]]></string>
+
+    <!-- Intent Launch strings -->
+    <string name="searching_for_game">Searching for game...</string>
+    <string name="game_not_found_for_title_id">Game not found for Title ID: %1$s</string>
+    <string name="custom_settings_failed_title">Custom Settings Failed</string>
+    <string name="custom_settings_failed_message">Failed to apply custom settings for %1$s: %2$s</string>
+    <string name="launch_with_default_settings">Launch with Default Settings</string>
+    <string name="launch_cancelled">Launch cancelled</string>
+    <string name="custom_settings_failure_reasons">Unable to apply the requested settings. This may be due to missing GPU drivers or configuration issues.</string>
+    <string name="custom_settings_applied">Custom settings applied</string>
+    <string name="launching_game">Launching %1$s...</string>
+    <string name="failed_to_initialize_game">Failed to initialize game</string>
+    <string name="custom_intent_launch_message_with_settings">Would you like to launch %1$s with custom settings?</string>
+    <string name="custom_intent_launch_message">Would you like to launch %1$s?</string>
+    <string name="custom_intent_launch_title">Launch Game</string>
+    <string name="launch">Launch</string>
+
+    <!-- Custom Config strings -->
+    <string name="config_write_failed">Failed to write configuration file</string>
+    <string name="config_apply_failed">Failed to apply configuration</string>
+    <string name="config_already_exists_title">Configuration Already Exists</string>
+    <string name="config_already_exists_message">Custom settings already exist for %1$s.\n\nWould you like to overwrite the existing configuration?\n\nThis action cannot be undone.</string>
+    <string name="config_exists_prompt">Checking for existing configuration...</string>
+    <string name="overwrite_cancelled">Overwrite cancelled</string>
+    <string name="overwrite">Overwrite</string>
+
+    <!-- Driver strings -->
+    <string name="driver_not_found">Required driver not installed: %s</string>
+    <string name="invalid_driver_file">Invalid driver file: %s</string>
+    <string name="network_unavailable">No network connection available. Please check your internet connection and try again.</string>
+    <string name="driver_missing_title">GPU Driver Required</string>
+    <string name="driver_missing_message">The game configuration requires GPU driver \"%s\" which is not installed on your device.\n\nWould you like to download and install it now?</string>
+    <string name="driver_download_cancelled">Driver download cancelled. The game cannot be launched without the required driver.</string>
+    <string name="download">Download</string>
+
+    <!-- Emulation Menu -->
+    <string name="emulation_exit">Exit emulation</string>
+    <string name="emulation_done">Done</string>
+    <string name="emulation_touch_overlay_edit_hint">Drag to move. Long-press to resize.</string>
+    <string name="emulation_toggle_controls">Toggle controls</string>
+    <string name="emulation_rel_stick_center">Relative stick center</string>
+    <string name="emulation_dpad_slide">D-pad slide</string>
+    <string name="emulation_button_slide">Button slide</string>
+    <string name="emulation_haptics">Touch haptics</string>
+    <string name="emulation_show_overlay">Show controller</string>
+    <string name="emulation_hide_overlay">Hide controller</string>
+    <string name="emulation_toggle_all">Toggle all</string>
+    <string name="emulation_control_adjust">Adjust overlay</string>
+    <string name="emulation_control_scale">Scale</string>
+    <string name="emulation_control_opacity">Opacity</string>
+    <string name="emulation_touch_overlay_reset">Reset overlay</string>
+    <string name="emulation_touch_overlay_edit">Edit overlay</string>
+    <string name="emulation_overlay_layout">Controller layout</string>
+    <string name="overlay_presets">Layout presets</string>
+    <string name="overlay_preset_default">Default</string>
+    <string name="overlay_preset_big">Big buttons</string>
+    <string name="overlay_preset_swapped">Swapped D-pad/stick</string>
+    <string name="overlay_press_mode">When pressed</string>
+    <string name="overlay_press_mode_normal">Normal</string>
+    <string name="overlay_press_mode_toggle">Toggle</string>
+    <string name="overlay_press_mode_turbo">Turbo</string>
+    <string name="emulation_snap_to_grid">Snap to grid</string>
+    <string name="emulation_pause">Pause emulation</string>
+    <string name="emulation_unpause">Unpause emulation</string>
+    <string name="emulation_quick_save_state">Quick save</string>
+    <string name="emulation_quick_load_state">Quick load</string>
+    <string name="emulation_load_slot">Load save</string>
+    <string name="emulation_load_slot_title">Load a save</string>
+    <string name="emulation_load_slot_gone">Can\'t load. Game has moved past this save.</string>
+    <string name="emulation_load_slot_just_now">Just now</string>
+    <string name="emulation_load_slot_quick_load">Quick load · %1$s</string>
+    <string name="emulation_load_slot_yesterday_at">yesterday, %1$s</string>
+    <string name="emulation_load_slot_confirm_title">Load the save from %1$s?</string>
+    <plurals name="emulation_load_slot_confirm_message">
+        <item quantity="one">Loads can only rewind, so your %d save made after this will be deleted.</item>
+        <item quantity="other">Loads can only rewind, so your %d saves made after this will be deleted.</item>
+    </plurals>
+    <string name="emulation_load_slot_load">Load</string>
+    <string name="emulation_quick_save_state_no_space">Not enough storage for a quick save</string>
+    <string name="hotkey_load_slot">Load save</string>
+    <string name="quick_save_slots">Quick saves to keep</string>
+    <string name="quick_save_slots_description">How many quick saves to keep. Each one takes 1 to 2 GB of storage.</string>
+    <string name="hotkeys">Hotkeys</string>
+    <string name="hotkeys_need_controller">Hotkeys require a physical controller</string>
+    <string name="hotkey_toggle_stats_overlay">Toggle Performance Stats Overlay</string>
+    <string name="hotkey_toggle_soc_overlay">Toggle Device Info Overlay</string>
+    <string name="hotkey_exit_press_again">Press again to exit</string>
+    <string name="hotkey_confirm_exit">Confirm on Exit?</string>
+    <string name="hotkey_enable_button">Hotkey Enable</string>
+    <string name="hotkey_enable_button_capture">Press the button to hold for every hotkey. The game still gets a quick tap of it, or a longer hold on its own.</string>
+    <string name="hotkey_enable_part">Hotkey Enable (%1$s) is part of every hotkey.</string>
+    <string name="hotkey_needs_another_button">Hold another button together with %1$s</string>
+    <string name="hotkey_press_one_button">Press one button</string>
+    <string name="gamepad_hotkey_capture">Hold the controller buttons for this hotkey together, then let go. Pick buttons the game does not need together.</string>
+    <string name="emulation_quick_save_state_success">State saved</string>
+    <string name="emulation_quick_save_state_failure">Failed to save state</string>
+    <string name="emulation_quick_load_state_success">State loaded</string>
+    <string name="emulation_quick_load_state_failure">Failed to load state</string>
+    <string name="emulation_quick_state_no_safe_moment">Game is busy. Wait and try again.</string>
+    <string name="emulation_quick_load_state_incompatible">Can\'t load: since you saved, the game did something Quick Load cannot undo yet. Nothing was changed.</string>
+    <string name="emulation_quick_load_state_game_loading">Game is loading. Wait and try again.</string>
+    <string name="emulation_quick_load_state_not_this_session">No saves from this session</string>
+    <string name="emulation_quick_load_state_moved_past">The game moved past this save. It can\'t be loaded. Make a new quick save.</string>
+    <string name="emulation_quick_save_state_working">Saving…</string>
+    <string name="emulation_quick_load_state_working">Loading…</string>
+    <string name="emulation_quick_save_state_still_working">Save is still processing…</string>
+    <string name="emulation_quick_load_state_still_working">Load is still processing…</string>
+    <string name="lemon_cheater">Lemon Cheater</string>
+    <string name="lemon_cheater_value_hint">Value</string>
+    <string name="lemon_cheater_new_search">New search</string>
+    <string name="lemon_cheater_refine">Refine</string>
+    <string name="lemon_cheater_write">Write</string>
+    <string name="lemon_cheater_no_results">No results</string>
+    <string name="lemon_cheater_results_count">%1$d result(s)</string>
+    <string name="lemon_cheater_searching">Working…</string>
+    <string name="lemon_cheater_showing_subset">Showing %1$d of %2$d - keep refining</string>
+    <string name="lemon_cheater_write_failure">Failed to write value</string>
+    <string name="lemon_cheater_invalid_value">Enter a whole number</string>
+    <string name="lemon_cheater_new_value_hint">New value</string>
+    <string name="lemon_cheater_blind_search">Blind search</string>
+    <string name="lemon_cheater_increased">Increased</string>
+    <string name="lemon_cheater_decreased">Decreased</string>
+    <string name="lemon_cheater_unchanged">Unchanged</string>
+    <string name="lemon_cheater_snapshot_taken">Snapshot taken - change the value in-game, then tap Increased/Decreased</string>
+    <string name="lemon_cheater_view_results">Results</string>
+    <string name="lemon_cheater_view_frozen">Frozen (%1$d)</string>
+    <string name="lemon_cheater_freeze">Freeze this value</string>
+    <string name="lemon_cheater_unfreeze">Unfreeze this value</string>
+    <string name="lemon_cheater_no_frozen">No frozen values</string>
+    <string name="lemon_cheater_type_int">Integer</string>
+    <string name="lemon_cheater_type_float">Float</string>
+    <string name="lemon_cheater_invalid_float">Enter a number, e.g. 87.5</string>
+    <string name="lemon_cheater_type_changed">Value type changed - start a new search</string>
+    <string name="lemon_macro">Macros</string>
+    <string name="lemon_macro_record">Record</string>
+    <string name="lemon_macro_stop_recording">Stop recording</string>
+    <string name="lemon_macro_play">Play</string>
+    <string name="lemon_macro_stop_playing">Stop</string>
+    <string name="lemon_macro_repeat">Repeat</string>
+    <string name="lemon_macro_status_recording">Recording… %1$d event(s)</string>
+    <string name="lemon_macro_status_playing">Playing…</string>
+    <string name="lemon_macro_status_ready">%1$d event(s) recorded</string>
+    <string name="lemon_macro_no_macro">No macro recorded</string>
+    <string name="lemon_macro_overlay_hidden_warning">The on-screen controller is hidden - recording only captures input from it, so nothing will be recorded until it\'s shown.</string>
+    <string name="lemon_macro_show_overlay">Show on-screen controller</string>
+    <string name="emulation_input_overlay">On-screen controls</string>
+    <string name="emulation_overlays">Overlays</string>
+    <string name="load_amiibo">Load Amiibo</string>
+    <string name="touchscreen">Touchscreen</string>
+    <string name="lock_drawer">Lock drawer</string>
+    <string name="unlock_drawer">Unlock drawer</string>
+    <string name="reset">Reset</string>
+
+    <!-- Amiibo -->
+    <string name="amiibo_title">Amiibo</string>
+    <string name="amiibo_removed_message">The current amiibo has been removed</string>
+    <string name="amiibo_wrong_state">The current game is not looking for amiibo</string>
+    <string name="amiibo_not_valid">The selected file is not a valid amiibo</string>
+    <string name="amiibo_in_use">The selected file is already in use</string>
+    <string name="amiibo_unknown_error">An unknown error occurred</string>
+    <string name="amiibo_load_success">Amiibo loaded</string>
+
+
+    <!-- Software keyboard -->
+    <string name="software_keyboard">Software keyboard</string>
+
+    <!-- Errors and warnings -->
+    <string name="abort_button">Abort</string>
+    <string name="continue_button">Continue</string>
+    <string name="system_archive_not_found">System Archive Not Found</string>
+    <string name="system_archive_not_found_message">%s is missing. Please dump your system archives.\nContinuing emulation may result in crashes.</string>
+    <string name="system_archive_general">A system archive</string>
+    <string name="save_load_error">Save/Load Error</string>
+    <string name="fatal_error">Fatal Error</string>
+    <string name="fatal_error_message">A fatal error occurred. Check the log for details.\nContinuing emulation may result in crashes.</string>
+    <string name="device_memory_inadequate">Device RAM: %1$s\nRecommended: %2$s</string>
+    <string name="memory_formatted">%1$s %2$s</string>
+    <string name="no_game_present">No bootable game present!</string>
+
+    <!-- Region Names -->
+    <string name="region_japan">Japan</string>
+    <string name="region_usa">USA</string>
+    <string name="region_europe">Europe</string>
+    <string name="region_australia">Australia</string>
+    <string name="region_china">China</string>
+    <string name="region_korea">Korea</string>
+    <string name="region_taiwan">Taiwan</string>
+
+    <!-- Memory Layouts -->
+    <string name="memory_4gb">4GB (Recommended)</string>
+    <string name="memory_6gb">6GB (Unsafe)</string>
+    <string name="memory_8gb">8GB (Unsafe)</string>
+
+    <!-- CPU clock levels -->
+    <string name="clock_normal">Normal</string>
+    <string name="clock_boost">Boost</string>
+    <string name="clock_fast">Overclock</string>
+
+    <!-- GPU clock levels -->
+    <string name="fast_gpu_normal">Normal</string>
+    <string name="fast_gpu_medium">Boost</string>
+    <string name="fast_gpu_high">Overclock</string>
+
+    <!-- GPU swizzle texture size -->
+    <string name="gpu_texturesizeswizzle_verysmall">Very Small (16 MB)</string>
+    <string name="gpu_texturesizeswizzle_small">Small (32 MB)</string>
+    <string name="gpu_texturesizeswizzle_normal">Normal (128 MB)</string>
+    <string name="gpu_texturesizeswizzle_large">Large (256 MB)</string>
+    <string name="gpu_texturesizeswizzle_verylarge">Very Large (512 MB)</string>
+
+    <!-- GPU swizzle streams -->
+    <string name="gpu_swizzle_verylow">Very Low (4 MB)</string>
+    <string name="gpu_swizzle_low">Low (8 MB)</string>
+    <string name="gpu_swizzle_normal">Normal (16 MB)</string>
+    <string name="gpu_swizzle_medium">Medium (32 MB)</string>
+    <string name="gpu_swizzle_high">High (64 MB)</string>
+
+    <!-- GPU swizzle chunks -->
+    <string name="gpu_swizzlechunk_verylow">Very Low (32)</string>
+    <string name="gpu_swizzlechunk_low">Low (64)</string>
+    <string name="gpu_swizzlechunk_normal">Normal (128)</string>
+    <string name="gpu_swizzlechunk_medium">Medium (256)</string>
+    <string name="gpu_swizzlechunk_high">High (512)</string>
+
+    <!-- Temperature Units -->
+    <string name="temperature_celsius">Celsius</string>
+    <string name="temperature_fahrenheit">Fahrenheit</string>
+
+    <!-- Language Names -->
+    <string name="language_japanese" translatable="false">日本語</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_french" translatable="false">Français</string>
+    <string name="language_german" translatable="false">Deutsch</string>
+    <string name="language_italian" translatable="false">Italiano</string>
+    <string name="language_spanish" translatable="false">Español</string>
+    <string name="language_chinese" translatable="false">简体中文</string>
+    <string name="language_korean" translatable="false">한국어</string>
+    <string name="language_dutch" translatable="false">Nederlands</string>
+    <string name="language_portuguese" translatable="false">Português</string>
+    <string name="language_russian" translatable="false">Русский</string>
+    <string name="language_taiwanese" translatable="false">台湾</string>
+    <string name="language_british_english" translatable="false">British English</string>
+    <string name="language_canadian_french" translatable="false">Français canadien</string>
+    <string name="language_latin_american_spanish" translatable="false">Español latinoamericano</string>
+    <string name="language_simplified_chinese" translatable="false">简体中文</string>
+    <string name="language_traditional_chinese" translatable="false">正體中文</string>
+    <string name="language_brazilian_portuguese" translatable="false">Português do Brasil</string>
+    <string name="language_polish" translatable="false">Polska</string>
+    <string name="language_thai" translatable="false">แบบไทย</string>
+
+    <!-- Memory Sizes -->
+    <string name="memory_byte_shorthand">B</string>
+    <string name="memory_kilobyte">KB</string>
+    <string name="memory_megabyte">MB</string>
+    <string name="memory_gigabyte">GB</string>
+    <string name="memory_terabyte">TB</string>
+    <string name="memory_petabyte">PB</string>
+    <string name="memory_exabyte">EB</string>
+
+    <!-- Renderer APIs -->
+    <string name="renderer_vulkan" translatable="false">Vulkan</string>
+    <string name="renderer_none">None</string>
+
+    <!-- Renderer Accuracy -->
+    <string name="renderer_accuracy_low">Fast</string>
+    <string name="renderer_accuracy_high">Accurate</string>
+
+    <!-- DMA Accuracy -->
+    <string name="dma_accuracy_default">Default</string>
+    <string name="dma_accuracy_unsafe">Unsafe</string>
+    <string name="dma_accuracy_safe">Safe</string>
+
+    <!-- GPU Fence Behavior -->
+
+    <!-- ASTC Decoding Method Choices -->
+    <string name="accelerate_astc_cpu" translatable="false">CPU</string>
+    <string name="accelerate_astc_gpu" translatable="false">GPU</string>
+    <string name="accelerate_astc_async" translatable="false">CPU Async</string>
+
+
+    <string name="vram_usage_conservative">Conservative</string>
+    <string name="vram_usage_aggressive">Aggressive</string>
+
+    <!-- Resolutions -->
+    <string name="resolution_quarter" translatable="false">0.25X (180p/270p)</string>
+    <string name="resolution_half" translatable="false">0.5X (360p/540p)</string>
+    <string name="resolution_three_quarter" translatable="false">0.75X (540p/810p)</string>
+    <string name="resolution_one" translatable="false">1X (720p/1080p)</string>
+    <string name="resolution_five_quarter" translatable="false">1.25X (900p/1350p)</string>
+    <string name="resolution_three_half" translatable="false">1.5X (1080p/1620p)</string>
+    <string name="resolution_two" translatable="false">2X (1440p/2160p) (Slow)</string>
+    <string name="resolution_three" translatable="false">3X (2160p/3240p) (Slow)</string>
+    <string name="resolution_four" translatable="false">4X (2880p/4320p) (Slow)</string>
+
+    <!-- Renderer VSync -->
+    <string name="renderer_vsync_immediate">Immediate (Off)</string>
+    <string name="renderer_vsync_mailbox">Mailbox</string>
+    <string name="renderer_vsync_fifo">FIFO (On)</string>
+    <string name="renderer_vsync_fifo_relaxed">FIFO Relaxed</string>
+
+    <!-- Scaling Filters -->
+    <string name="scaling_filter_nearest_neighbor" translatable="false">Nearest Neighbor</string>
+    <string name="scaling_filter_bilinear" translatable="false">Bilinear</string>
+    <string name="scaling_filter_bicubic" translatable="false">Bicubic</string>
+    <string name="scaling_filter_spline1" translatable="false">Spline-1</string>
+    <string name="scaling_filter_gaussian" translatable="false">Gaussian</string>
+    <string name="scaling_filter_lanczos" translatable="false">Lanczos</string>
+    <string name="scaling_filter_scale_force" translatable="false">ScaleForce</string>
+    <string name="scaling_filter_fsr" translatable="false">AMD FidelityFX Super Resolution</string>
+    <string name="scaling_filter_area" translatable="false">Area</string>
+    <string name="scaling_filter_zero_tangent" translatable="false">Zero-Tangent</string>
+    <string name="scaling_filter_bspline" translatable="false">B-Spline</string>
+    <string name="scaling_filter_mitchell" translatable="false">Mitchell</string>
+    <string name="scaling_filter_mmpx" translatable="false">MMPX</string>
+    <string name="scaling_filter_sgsr" translatable="false">Snapdragon GSR</string>
+    <string name="scaling_filter_sgsr_edge" translatable="false">Snapdragon GSR EdgeDir</string>
+
+    <!-- Anti-Aliasing -->
+    <string name="anti_aliasing_none">None</string>
+    <string name="anti_aliasing_fxaa" translatable="false">FXAA</string>
+    <string name="anti_aliasing_smaa" translatable="false">SMAA</string>
+
+    <!-- Screen Layouts -->
+    <string name="screen_layout_auto">Auto</string>
+    <string name="screen_layout_sensor_landscape">Sensor landscape</string>
+    <string name="screen_layout_landscape">Landscape</string>
+    <string name="screen_layout_reverse_landscape">Reverse landscape</string>
+    <string name="screen_layout_sensor_portrait">Sensor portrait</string>
+    <string name="screen_layout_portrait">Portrait</string>
+    <string name="screen_layout_reverse_portrait">Reverse portrait</string>
+
+    <!-- Aspect Ratios -->
+    <string name="ratio_default" translatable="false">16:9</string>
+    <string name="ratio_force_four_three" translatable="false">4:3</string>
+    <string name="ratio_force_twenty_one_nine" translatable="false">21:9</string>
+    <string name="ratio_force_sixteen_ten" translatable="false">16:10</string>
+    <string name="ratio_stretch">Fill the screen (stretch)</string>
+
+    <!-- CPU Backend -->
+    <string name="cpu_backend_dynarmic" translatable="false">Dynarmic (JIT)</string>
+    <string name="cpu_backend_nce" translatable="false">NCE</string>
+
+    <!-- CPU Accuracy -->
+    <string name="cpu_accuracy_accurate">Accurate</string>
+    <string name="cpu_accuracy_unsafe">Unsafe</string>
+    <string name="cpu_accuracy_paranoid">Paranoid</string>
+    <string name="cpu_accuracy_debugging">Debugging</string>
+
+    <!-- Freedreno Settings -->
+    <string name="freedreno_settings_title">Freedreno Settings</string>
+    <string name="gpu_driver_settings">GPU Driver Settings</string>
+    <string name="freedreno_presets">Quick Presets</string>
+    <string name="freedreno_current_settings">Current Settings</string>
+    <string name="freedreno_debug">Advanced Settings</string>
+    <string name="freedreno_var_name">Variable Name (e.g., TU_DEBUG)</string>
+    <string name="freedreno_var_value">Variable Value</string>
+    <string name="freedreno_add_variable">Add Variable</string>
+    <string name="freedreno_clear_all">Clear All</string>
+    <string name="freedreno_saved">Freedreno configuration saved</string>
+    <string name="freedreno_cleared_all">All Freedreno variables cleared</string>
+    <string name="freedreno_variable_added">Variable %1$s added</string>
+    <string name="freedreno_preset_applied">Preset \'%1$s\' applied</string>
+    <string name="freedreno_error_empty_name">Variable name cannot be empty</string>
+    <string name="freedreno_error_setting_variable">Failed to set variable</string>
+    <string name="freedreno_info_title">About Freedreno Configuration</string>
+    <string name="freedreno_info_description">Configure Freedreno/Turnip GPU driver options for debugging, profiling, and performance optimization. Changes are saved automatically. See https://docs.mesa3d.org/drivers/freedreno.html for detailed documentation.</string>
+    <string name="freedreno_per_game_title">Freedreno Settings</string>
+    <string name="freedreno_per_game_description">Configure GPU driver settings for this game</string>
+    <string name="freedreno_per_game_saved">Freedreno configuration saved</string>
+
+    <!-- Gamepad Buttons -->
+    <string name="gamepad_d_pad">D-pad</string>
+    <string name="gamepad_left_stick">Left stick</string>
+    <string name="gamepad_right_stick">Right stick</string>
+    <string name="gamepad_home">Home</string>
+    <string name="gamepad_screenshot">Screenshot</string>
+
+    <!-- Disk shader cache -->
+    <string name="building_shaders">Building shaders</string>
+
+    <!-- App options -->
+    <string name="change_app_theme">Change app theme</string>
+    <string name="theme_default">Default</string>
+    <string name="theme_material_you">Material You</string>
+    <string name="app_settings">App Settings</string>
+    <string name="theme_and_color">Theme And Color</string>
+    <string name="fullscreen_mode">Fullscreen mode</string>
+    <string name="fullscreen_mode_description">Hide Android system bars across app screens. Swipe from an edge to reveal them temporarily.</string>
+
+    <!-- Theme Modes -->
+    <string name="change_theme_mode">Change theme mode</string>
+    <string name="theme_mode_follow_system">Follow System</string>
+    <string name="theme_mode_light">Light</string>
+    <string name="theme_mode_dark">Dark</string>
+
+    <!-- Audio output engines -->
+    <string name="sdl3" translatable="false">SDL3</string>
+    <string name="cubeb" translatable="false">cubeb</string>
+
+    <!-- Anisotropic filtering options -->
+    <string name="multiplier_x2" translatable="false">x2</string>
+    <string name="multiplier_x4" translatable="false">x4</string>
+    <string name="multiplier_x8" translatable="false">x8</string>
+    <string name="multiplier_x16" translatable="false">x16</string>
+
+    <!-- Black backgrounds theme -->
+    <string name="use_black_backgrounds">Black backgrounds</string>
+    <string name="use_black_backgrounds_description">When using the dark theme, apply black backgrounds.</string>
+
+    <!-- Buttons -->
+    <string name="enable_folder_button">Folder</string>
+    <string name="enable_folder_button_description">Show the button to add game folders</string>
+    <string name="enable_qlaunch_button">QLaunch</string>
+    <string name="enable_qlaunch_button_description">Show the button to launch QLaunch</string>
+    <string name="boot_into_qlaunch">Start in QLaunch</string>
+    <string name="boot_into_qlaunch_description">Opening Lemon from the launcher starts QLaunch, the console\'s home menu. Needs the firmware.</string>
+
+    <!-- App Language -->
+    <string name="app_language">App Language</string>
+    <string name="app_language_description">Change the language of the app interface</string>
+    <string name="app_language_system">Follow System</string>
+    <string name="app_language_english" translatable="false">English</string>
+    <string name="app_language_spanish" translatable="false">Español</string>
+    <string name="app_language_french" translatable="false">Français</string>
+    <string name="app_language_german" translatable="false">Deutsch</string>
+    <string name="app_language_italian" translatable="false">Italiano</string>
+    <string name="app_language_portuguese" translatable="false">Português</string>
+    <string name="app_language_brazilian_portuguese" translatable="false">Português do Brasil</string>
+    <string name="app_language_russian" translatable="false">Русский</string>
+    <string name="app_language_japanese" translatable="false">日本語</string>
+    <string name="app_language_korean" translatable="false">한국어</string>
+    <string name="app_language_simplified_chinese" translatable="false">简体中文</string>
+    <string name="app_language_traditional_chinese" translatable="false">繁體中文</string>
+    <string name="app_language_polish" translatable="false">Polski</string>
+    <string name="app_language_czech" translatable="false">Čeština</string>
+    <string name="app_language_norwegian" translatable="false">Norsk bokmål</string>
+    <string name="app_language_hungarian" translatable="false">Magyar</string>
+    <string name="app_language_ukrainian" translatable="false">Українська</string>
+    <string name="app_language_vietnamese" translatable="false">Tiếng Việt</string>
+    <string name="app_language_indonesian" translatable="false">Bahasa Indonesia</string>
+    <string name="app_language_arabic" translatable="false">العربية</string>
+    <string name="app_language_central_kurdish" translatable="false">کوردیی ناوەندی</string>
+    <string name="app_language_persian" translatable="false">فارسی</string>
+    <string name="app_language_hebrew" translatable="false">עברית</string>
+    <string name="app_language_serbian" translatable="false">Српски</string>
+    <string name="app_language_thai" translatable="false">แบบไทย</string>
+
+    <!-- Static Themes -->
+    <string name="static_theme_color">Theme Color</string>
+    <string name="lemon_theme">Lemon</string>
+    <string name="violet">Violet</string>
+    <string name="blue">Blue</string>
+    <string name="cyan">Cyan</string>
+    <string name="red">Red</string>
+    <string name="green">Green</string>
+    <string name="yellow">Yellow</string>
+    <string name="orange">Orange</string>
+    <string name="pink">Pink</string>
+    <string name="gray">Gray</string>
+
+    <!-- Picture-In-Picture -->
+    <string name="pause">Pause</string>
+    <string name="play">Play</string>
+    <string name="mute">Mute</string>
+    <string name="unmute">Unmute</string>
+
+    <!-- Emulation vertical alignment -->
+    <string name="top">Top</string>
+    <string name="center">Center</string>
+    <string name="bottom">Bottom</string>
+
+    <!-- Applet Modes -->
+    <string name="applets_menu">Applets</string>
+    <string name="applets_menu_description">Change applet frontends and settings</string>
+
+    <string name="applet_hle">Custom Frontend</string>
+    <string name="applet_lle">Real Applet</string>
+
+    <string name="swkbd_applet">Software Keyboard</string>
+
+    <string name="airplane_mode">Airplane Mode</string>
+    <string name="airplane_mode_description">Passes Airplane Mode to the Switch OS</string>
+    <!-- Settings categories -->
+    <string name="settings_graphics_description">Resolution, docked mode, filters, image enhancements and GPU driver</string>
+    <string name="settings_performance">Performance</string>
+    <string name="settings_performance_description">Presets, speed limits and overclock</string>
+    <string name="settings_controls_description">Controllers, players and on-screen controls</string>
+    <string name="settings_ingame_display">In-game display</string>
+    <string name="settings_ingame_display_description">Performance and SoC overlays, screen layout and picture-in-picture</string>
+    <string name="settings_console">Console</string>
+    <string name="settings_console_description">Language, region, clock, audio and user profiles</string>
+    <string name="settings_online">Online</string>
+    <string name="settings_online_description">Nextendo Network and airplane mode</string>
+    <string name="settings_content">Content and data</string>
+    <string name="settings_content_description">Game folders, keys and firmware, saves and storage paths</string>
+    <string name="settings_lemon">Lemon</string>
+    <string name="settings_lemon_description">App language, look, updates and library buttons</string>
+    <string name="settings_help">Help</string>
+    <string name="settings_help_description">Share logs, system information and about Lemon</string>
+    <string name="settings_advanced_debug">Advanced and debug</string>
+    <string name="settings_advanced_debug_description">CPU options, logging and developer tools</string>
+    <string name="settings_graphics_advanced">Advanced graphics</string>
+    <string name="settings_graphics_advanced_description">Accuracy, textures, shaders, synchronization and Vulkan extensions</string>
+    <string name="settings_graphics_fixes">Game fixes</string>
+    <string name="settings_graphics_fixes_description">Workarounds for specific games: only change them if a game needs it</string>
+    <string name="settings_image_enhancements">Image enhancements</string>
+    <string name="settings_gpu_driver">GPU driver</string>
+    <string name="settings_shaders">Shaders</string>
+    <string name="settings_synchronization">Synchronization</string>
+    <string name="settings_speed_limit">Speed limit</string>
+    <string name="settings_local_multiplayer">Local multiplayer</string>
+    <string name="share_logs">Share logs</string>
+    <string name="share_logs_description">Send the emulator, GPU or crash log when reporting a problem</string>
+    <string name="nextendo_network">Nextendo Network</string>
+    <string name="nextendo_network_description">Online play on community servers</string>
+    <string name="nextendo_enable">Online play with Nextendo Network</string>
+    <string name="nextendo_enable_description">Sends the games\' online traffic to the Nextendo Network servers instead of Nintendo\'s. Needs a Nextendo account.</string>
+    <string name="nextendo_sign_in">Sign in</string>
+    <string name="nextendo_sign_in_description">Opens nextendo.network in your browser. Lemon never sees your password.</string>
+    <string name="nextendo_sign_in_failed">Could not sign in to Nextendo Network (%1$s)</string>
+    <string name="nextendo_sign_out">Sign out</string>
+    <string name="nextendo_signed_in_as">Signed in as %1$s</string>
+    <string name="nextendo_unavailable">This build of Lemon is not registered with Nextendo Network yet.</string>
+    <string name="nextendo_no_game_token">Could not connect to Nextendo Network. Online play won\'t work this session; check your connection and restart the game.</string>
+
+    <string name="enable_overlay">Enable Overlay Applet</string>
+    <string name="enable_overlay_description">Enables Horizon\'s built-in overlay applet. Press and hold the home button for 1 second to show it.</string>
+
+    <!-- Profile Management -->
+    <string name="profile_manager">Profile Manager</string>
+    <string name="profile_manager_description">Manage user profiles</string>
+    <string name="profile_add_user">Add User</string>
+    <string name="profile_new_user">New User</string>
+    <string name="profile_edit_user">Edit User</string>
+    <string name="profile_edit">Edit</string>
+    <string name="profile_delete">Delete</string>
+    <string name="profile_username">Username</string>
+    <string name="profile_uuid">User ID (UUID)</string>
+    <string name="profile_uuid_description">This is the unique identifier for this user profile. It cannot be changed after creation.</string>
+    <string name="profile_generate">Generate</string>
+    <string name="profile_avatar">User Avatar</string>
+    <string name="profile_select_image">Select Image</string>
+    <string name="profile_firmware_avatars">Firmware Avatars</string>
+    <string name="profile_firmware_avatars_unavailable">Firmware avatars are not available. Please install firmware to use this feature.</string>
+    <string name="profile_revert_image">Revert to Default</string>
+    <string name="profile_current_user">Current User</string>
+    <string name="profile_max_users_title">Maximum Users Reached</string>
+    <string name="profile_max_users_message">You cannot create more than 8 user profiles. Please delete an existing profile to create a new one.</string>
+    <string name="profile_delete_confirm_title">Delete Profile?</string>
+    <string name="profile_delete_confirm_message">Are you sure you want to delete %1$s? All save data for this user will be deleted.</string>
+    <string name="profile_delete_current_user_message">Are you sure you want to delete %1$s? This is the currently selected user. The first available user will be selected instead.</string>
+    <string name="profile_create_failed">Failed to create user profile</string>
+    <string name="profile_update_failed">Failed to update user profile</string>
+    <string name="profile_image_load_error">Failed to load image: %1$s</string>
+    <string name="profile_image_save_error">Failed to save image: %1$s</string>
+    <string name="error">Error</string>
+
+    <!-- Licenses screen strings -->
+    <string name="licenses">Licenses</string>
+    <string name="license_fidelityfx_fsr" translatable="false">FidelityFX-FSR</string>
+    <string name="license_fidelityfx_fsr_description">High-quality upscaling from AMD</string>
+    <string name="license_fidelityfx_fsr_link" translatable="false">https://github.com/GPUOpen-Effects/FidelityFX-FSR</string>
+    <string name="license_fidelityfx_fsr_copyright" translatable="false">Copyright © 2021 Advanced Micro Devices, Inc.</string>
+    <string name="license_fidelityfx_fsr_text" translatable="false">
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the \"Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:\n\n
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.\n\n
+
+THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+    </string>
+    <string name="license_cubeb" translatable="false">cubeb</string>
+    <string name="license_cubeb_description" translatable="false">Cross platform audio library</string>
+    <string name="license_cubeb_link" translatable="false">https://github.com/mozilla/cubeb</string>
+    <string name="license_cubeb_copyright" translatable="false">Copyright © 2011 Mozilla Foundation</string>
+    <string name="license_cubeb_text" translatable="false">
+Permission to use, copy, modify, and distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.\n\n
+
+THE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+    </string>
+    <string name="license_dynarmic" translatable="false">Dynarmic</string>
+    <string name="license_dynarmic_description" translatable="false">An ARM dynamic recompiler</string>
+    <string name="license_dynarmic_link" translatable="false">https://github.com/merryhime/dynarmic</string>
+    <string name="license_dynarmic_copyright" translatable="false">Copyright © 2017 merryhime</string>
+    <string name="license_dynarmic_text" translatable="false">
+Permission to use, copy, modify, and/or distribute this software for
+any purpose with or without fee is hereby granted.\n\n
+
+THE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN
+AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
+OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+    </string>
+    <string name="license_ffmpeg" translatable="false">FFmpeg</string>
+    <string name="license_ffmpeg_description" translatable="false">FFmpeg is a collection of libraries and tools to process multimedia content such as audio, video, subtitles and related metadata.</string>
+    <string name="license_ffmpeg_link" translatable="false">https://github.com/FFmpeg/FFmpeg</string>
+    <string name="license_ffmpeg_copyright" translatable="false">Copyright © 1991, 1999 Free Software Foundation, Inc.</string>
+    <string name="license_ffmpeg_text" translatable="false">
+GNU LESSER GENERAL PUBLIC LICENSE\n
+TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION\n\n
+
+  0. This License Agreement applies to any software library or other
+program which contains a notice placed by the copyright holder or
+other authorized party saying it may be distributed under the terms of
+this Lesser General Public License (also called \"this License\").
+Each licensee is addressed as \"you\".\n\n
+
+  A \"library\" means a collection of software functions and/or data
+prepared so as to be conveniently linked with application programs
+(which use some of those functions and data) to form executables.\n\n
+
+  The \"Library\", below, refers to any such software library or work
+which has been distributed under these terms.  A \"work based on the
+Library\" means either the Library or any derivative work under
+copyright law: that is to say, a work containing the Library or a
+portion of it, either verbatim or with modifications and/or translated
+straightforwardly into another language.  (Hereinafter, translation is
+included without limitation in the term \"modification\".)\n\n
+
+  \"Source code\" for a work means the preferred form of the work for
+making modifications to it.  For a library, complete source code means
+all the source code for all modules it contains, plus any associated
+interface definition files, plus the scripts used to control compilation
+and installation of the library.\n\n
+
+  Activities other than copying, distribution and modification are not
+covered by this License; they are outside its scope.  The act of
+running a program using the Library is not restricted, and output from
+such a program is covered only if its contents constitute a work based
+on the Library (independent of the use of the Library in a tool for
+writing it).  Whether that is true depends on what the Library does
+and what the program that uses the Library does.\n\n
+
+  1. You may copy and distribute verbatim copies of the Library\'s
+complete source code as you receive it, in any medium, provided that
+you conspicuously and appropriately publish on each copy an
+appropriate copyright notice and disclaimer of warranty; keep intact
+all the notices that refer to this License and to the absence of any
+warranty; and distribute a copy of this License along with the
+Library.\n\n
+
+  You may charge a fee for the physical act of transferring a copy,
+and you may at your option offer warranty protection in exchange for a
+fee.\n\n
+
+  2. You may modify your copy or copies of the Library or any portion
+of it, thus forming a work based on the Library, and copy and
+distribute such modifications or work under the terms of Section 1
+above, provided that you also meet all of these conditions:\n\n
+
+a) The modified work must itself be a software library.\n\n
+
+b) You must cause the files modified to carry prominent notices
+stating that you changed the files and the date of any change.\n\n
+
+c) You must cause the whole of the work to be licensed at no
+charge to all third parties under the terms of this License.\n\n
+
+d) If a facility in the modified Library refers to a function or a
+table of data to be supplied by an application program that uses
+the facility, other than as an argument passed when the facility
+is invoked, then you must make a good faith effort to ensure that,
+in the event an application does not supply such function or
+table, the facility still operates, and performs whatever part of
+its purpose remains meaningful.\n\n
+
+(For example, a function in a library to compute square roots has
+a purpose that is entirely well-defined independent of the
+application.  Therefore, Subsection 2d requires that any
+application-supplied function or table used by this function must
+be optional: if the application does not supply it, the square
+root function must still compute square roots.)\n\n
+
+These requirements apply to the modified work as a whole.  If
+identifiable sections of that work are not derived from the Library,
+and can be reasonably considered independent and separate works in
+themselves, then this License, and its terms, do not apply to those
+sections when you distribute them as separate works.  But when you
+distribute the same sections as part of a whole which is a work based
+on the Library, the distribution of the whole must be on the terms of
+this License, whose permissions for other licensees extend to the
+entire whole, and thus to each and every part regardless of who wrote
+it.\n\n
+
+Thus, it is not the intent of this section to claim rights or contest
+your rights to work written entirely by you; rather, the intent is to
+exercise the right to control the distribution of derivative or
+collective works based on the Library.\n\n
+
+In addition, mere aggregation of another work not based on the Library
+with the Library (or with a work based on the Library) on a volume of
+a storage or distribution medium does not bring the other work under
+the scope of this License.\n\n
+
+  3. You may opt to apply the terms of the ordinary GNU General Public
+License instead of this License to a given copy of the Library.  To do
+this, you must alter all the notices that refer to this License, so
+that they refer to the ordinary GNU General Public License, version 2,
+instead of to this License.  (If a newer version than version 2 of the
+ordinary GNU General Public License has appeared, then you can specify
+that version instead if you wish.)  Do not make any other change in
+these notices.\n\n
+
+  Once this change is made in a given copy, it is irreversible for
+that copy, so the ordinary GNU General Public License applies to all
+subsequent copies and derivative works made from that copy.\n\n
+
+  This option is useful when you wish to copy part of the code of
+the Library into a program that is not a library.\n\n
+
+  4. You may copy and distribute the Library (or a portion or
+derivative of it, under Section 2) in object code or executable form
+under the terms of Sections 1 and 2 above provided that you accompany
+it with the complete corresponding machine-readable source code, which
+must be distributed under the terms of Sections 1 and 2 above on a
+medium customarily used for software interchange.\n\n
+
+  If distribution of object code is made by offering access to copy
+from a designated place, then offering equivalent access to copy the
+source code from the same place satisfies the requirement to
+distribute the source code, even though third parties are not
+compelled to copy the source along with the object code.\n\n
+
+  5. A program that contains no derivative of any portion of the
+Library, but is designed to work with the Library by being compiled or
+linked with it, is called a \"work that uses the Library\".  Such a
+work, in isolation, is not a derivative work of the Library, and
+therefore falls outside the scope of this License.\n\n
+
+  However, linking a \"work that uses the Library\" with the Library
+creates an executable that is a derivative of the Library (because it
+contains portions of the Library), rather than a \"work that uses the
+library\".  The executable is therefore covered by this License.
+Section 6 states terms for distribution of such executables.\n\n
+
+  When a \"work that uses the Library\" uses material from a header file
+that is part of the Library, the object code for the work may be a
+derivative work of the Library even though the source code is not.
+Whether this is true is especially significant if the work can be
+linked without the Library, or if the work is itself a library.  The
+threshold for this to be true is not precisely defined by law.\n\n
+
+  If such an object file uses only numerical parameters, data
+structure layouts and accessors, and small macros and small inline
+functions (ten lines or less in length), then the use of the object
+file is unrestricted, regardless of whether it is legally a derivative
+work.  (Executables containing this object code plus portions of the
+Library will still fall under Section 6.)\n\n
+
+  Otherwise, if the work is a derivative of the Library, you may
+distribute the object code for the work under the terms of Section 6.
+Any executables containing that work also fall under Section 6,
+whether or not they are linked directly with the Library itself.\n\n
+
+  6. As an exception to the Sections above, you may also combine or
+link a \"work that uses the Library\" with the Library to produce a
+work containing portions of the Library, and distribute that work
+under terms of your choice, provided that the terms permit
+modification of the work for the customer\'s own use and reverse
+engineering for debugging such modifications.\n\n
+
+  You must give prominent notice with each copy of the work that the
+Library is used in it and that the Library and its use are covered by
+this License.  You must supply a copy of this License.  If the work
+during execution displays copyright notices, you must include the
+copyright notice for the Library among them, as well as a reference
+directing the user to the copy of this License.  Also, you must do one
+of these things:\n\n
+
+a) Accompany the work with the complete corresponding
+machine-readable source code for the Library including whatever
+changes were used in the work (which must be distributed under
+Sections 1 and 2 above); and, if the work is an executable linked
+with the Library, with the complete machine-readable \"work that
+uses the Library\", as object code and/or source code, so that the
+user can modify the Library and then relink to produce a modified
+executable containing the modified Library.  (It is understood
+that the user who changes the contents of definitions files in the
+Library will not necessarily be able to recompile the application
+to use the modified definitions.)\n\n
+
+b) Use a suitable shared library mechanism for linking with the
+Library.  A suitable mechanism is one that (1) uses at run time a
+copy of the library already present on the user\'s computer system,
+rather than copying library functions into the executable, and (2)
+will operate properly with a modified version of the library, if
+the user installs one, as long as the modified version is
+interface-compatible with the version that the work was made with.\n\n
+
+c) Accompany the work with a written offer, valid for at
+least three years, to give the same user the materials
+specified in Subsection 6a, above, for a charge no more
+than the cost of performing this distribution.\n\n
+
+d) If distribution of the work is made by offering access to copy
+from a designated place, offer equivalent access to copy the above
+specified materials from the same place.\n\n
+
+e) Verify that the user has already received a copy of these
+materials or that you have already sent this user a copy.\n\n
+
+  For an executable, the required form of the \"work that uses the
+Library\" must include any data and utility programs needed for
+reproducing the executable from it.  However, as a special exception,
+the materials to be distributed need not include anything that is
+normally distributed (in either source or binary form) with the major
+components (compiler, kernel, and so on) of the operating system on
+which the executable runs, unless that component itself accompanies
+the executable.\n\n
+
+  It may happen that this requirement contradicts the license
+restrictions of other proprietary libraries that do not normally
+accompany the operating system.  Such a contradiction means you cannot
+use both them and the Library together in an executable that you
+distribute.\n\n
+
+  7. You may place library facilities that are a work based on the
+Library side-by-side in a single library together with other library
+facilities not covered by this License, and distribute such a combined
+library, provided that the separate distribution of the work based on
+the Library and of the other library facilities is otherwise
+permitted, and provided that you do these two things:\n\n
+
+a) Accompany the combined library with a copy of the same work
+based on the Library, uncombined with any other library
+facilities.  This must be distributed under the terms of the
+Sections above.\n\n
+
+b) Give prominent notice with the combined library of the fact
+that part of it is a work based on the Library, and explaining
+where to find the accompanying uncombined form of the same work.\n\n
+
+  8. You may not copy, modify, sublicense, link with, or distribute
+the Library except as expressly provided under this License.  Any
+attempt otherwise to copy, modify, sublicense, link with, or
+distribute the Library is void, and will automatically terminate your
+rights under this License.  However, parties who have received copies,
+or rights, from you under this License will not have their licenses
+terminated so long as such parties remain in full compliance.\n\n
+
+  9. You are not required to accept this License, since you have not
+signed it.  However, nothing else grants you permission to modify or
+distribute the Library or its derivative works.  These actions are
+prohibited by law if you do not accept this License.  Therefore, by
+modifying or distributing the Library (or any work based on the
+Library), you indicate your acceptance of this License to do so, and
+all its terms and conditions for copying, distributing or modifying
+the Library or works based on it.\n\n
+
+  10. Each time you redistribute the Library (or any work based on the
+Library), the recipient automatically receives a license from the
+original licensor to copy, distribute, link with or modify the Library
+subject to these terms and conditions.  You may not impose any further
+restrictions on the recipients\' exercise of the rights granted herein.
+You are not responsible for enforcing compliance by third parties with
+this License.\n\n
+
+  11. If, as a consequence of a court judgment or allegation of patent
+infringement or for any other reason (not limited to patent issues),
+conditions are imposed on you (whether by court order, agreement or
+otherwise) that contradict the conditions of this License, they do not
+excuse you from the conditions of this License.  If you cannot
+distribute so as to satisfy simultaneously your obligations under this
+License and any other pertinent obligations, then as a consequence you
+may not distribute the Library at all.  For example, if a patent
+license would not permit royalty-free redistribution of the Library by
+all those who receive copies directly or indirectly through you, then
+the only way you could satisfy both it and this License would be to
+refrain entirely from distribution of the Library.\n\n
+
+If any portion of this section is held invalid or unenforceable under any
+particular circumstance, the balance of the section is intended to apply,
+and the section as a whole is intended to apply in other circumstances.\n\n
+
+It is not the purpose of this section to induce you to infringe any
+patents or other property right claims or to contest validity of any
+such claims; this section has the sole purpose of protecting the
+integrity of the free software distribution system which is
+implemented by public license practices.  Many people have made
+generous contributions to the wide range of software distributed
+through that system in reliance on consistent application of that
+system; it is up to the author/donor to decide if he or she is willing
+to distribute software through any other system and a licensee cannot
+impose that choice.\n\n
+
+This section is intended to make thoroughly clear what is believed to
+be a consequence of the rest of this License.\n\n
+
+  12. If the distribution and/or use of the Library is restricted in
+certain countries either by patents or by copyrighted interfaces, the
+original copyright holder who places the Library under this License may add
+an explicit geographical distribution limitation excluding those countries,
+so that distribution is permitted only in or among countries not thus
+excluded.  In such case, this License incorporates the limitation as if
+written in the body of this License.\n\n
+
+  13. The Free Software Foundation may publish revised and/or new
+versions of the Lesser General Public License from time to time.
+Such new versions will be similar in spirit to the present version,
+but may differ in detail to address new problems or concerns.\n\n
+
+Each version is given a distinguishing version number.  If the Library
+specifies a version number of this License which applies to it and
+"any later version\", you have the option of following the terms and
+conditions either of that version or of any later version published by
+the Free Software Foundation.  If the Library does not specify a
+license version number, you may choose any version ever published by
+the Free Software Foundation.\n\n
+
+  14. If you wish to incorporate parts of the Library into other free
+programs whose distribution conditions are incompatible with these,
+write to the author to ask for permission.  For software which is
+copyrighted by the Free Software Foundation, write to the Free
+Software Foundation; we sometimes make exceptions for this.  Our
+decision will be guided by the two goals of preserving the free status
+of all derivatives of our free software and of promoting the sharing
+and reuse of software generally.\n\n
+
+NO WARRANTY\n\n
+
+  15. BECAUSE THE LIBRARY IS LICENSED FREE OF CHARGE, THERE IS NO
+WARRANTY FOR THE LIBRARY, TO THE EXTENT PERMITTED BY APPLICABLE LAW.
+EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR
+OTHER PARTIES PROVIDE THE LIBRARY \"AS IS\" WITHOUT WARRANTY OF ANY
+KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE
+LIBRARY IS WITH YOU.  SHOULD THE LIBRARY PROVE DEFECTIVE, YOU ASSUME
+THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.\n\n
+
+  16. IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN
+WRITING WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MAY MODIFY
+AND/OR REDISTRIBUTE THE LIBRARY AS PERMITTED ABOVE, BE LIABLE TO YOU
+FOR DAMAGES, INCLUDING ANY GENERAL, SPECIAL, INCIDENTAL OR
+CONSEQUENTIAL DAMAGES ARISING OUT OF THE USE OR INABILITY TO USE THE
+LIBRARY (INCLUDING BUT NOT LIMITED TO LOSS OF DATA OR DATA BEING
+RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD PARTIES OR A
+FAILURE OF THE LIBRARY TO OPERATE WITH ANY OTHER SOFTWARE), EVEN IF
+SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH
+DAMAGES.
+    </string>
+    <string name="license_opus" translatable="false">Opus</string>
+    <string name="license_opus_description" translatable="false">Modern audio compression for the internet</string>
+    <string name="license_opus_link" translatable="false">https://github.com/xiph/opus</string>
+    <string name="license_opus_copyright" translatable="false">Copyright 2001–2011 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo</string>
+    <string name="license_opus_text" translatable="false">
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:\n\n
+
+- Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.\n\n
+
+- Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.\n\n
+
+- Neither the name of Internet Society, IETF or IETF Trust, nor the
+names of specific contributors, may be used to endorse or promote
+products derived from this software without specific prior written
+permission.\n\n
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+``AS IS\'\' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER
+OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\n
+
+Opus is subject to the royalty-free patent licenses which are
+specified at:\n\n
+
+Xiph.Org Foundation:
+https://datatracker.ietf.org/ipr/1524/ \n\n
+
+Microsoft Corporation:
+https://datatracker.ietf.org/ipr/1914/ \n\n
+
+Broadcom Corporation:
+https://datatracker.ietf.org/ipr/1526/
+    </string>
+    <string name="license_sirit" translatable="false">Sirit</string>
+    <string name="license_sirit_description" translatable="false">A runtime SPIR-V assembler</string>
+    <string name="license_sirit_link" translatable="false">https://github.com/ReinUsesLisp/sirit</string>
+    <string name="license_sirit_copyright" translatable="false">Copyright © 2019, sirit All rights reserved.</string>
+    <string name="license_sirit_text" translatable="false">
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:\n
+* Redistributions of source code must retain the above copyright
+  notice, this list of conditions and the following disclaimer.\n
+* Redistributions in binary form must reproduce the above copyright
+  notice, this list of conditions and the following disclaimer in the
+  documentation and/or other materials provided with the distribution.\n
+* Neither the name of the organization nor the
+  names of its contributors may be used to endorse or promote products
+  derived from this software without specific prior written permission.\n\n
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL COPYRIGHT HOLDER BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    </string>
+    <string name="license_adreno_tools" translatable="false">Adreno Tools</string>
+    <string name="license_adreno_tools_description" translatable="false">A library for applying rootless Adreno GPU driver modifications/replacements</string>
+    <string name="license_adreno_tools_link" translatable="false">https://github.com/bylaws/libadrenotools</string>
+    <string name="license_adreno_tools_copyright" translatable="false">Copyright © 2021, Billy Laws</string>
+    <string name="license_adreno_tools_text" translatable="false">
+BSD 2-Clause License\n\n
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:\n\n
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.\n\n
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.\n\n
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    </string>
+    <string name="license_eden" translatable="false">Eden</string>
+    <string name="license_eden_description" translatable="false">The open-source Nintendo Switch emulator whose work Lemon is built upon (itself descended from yuzu)</string>
+    <string name="license_eden_link" translatable="false">https://git.eden-emu.dev/eden-emu/eden</string>
+    <string name="license_eden_copyright" translatable="false">Copyright © Eden Emulator Project and yuzu Emulator Project contributors</string>
+    <string name="license_eden_text" translatable="false">
+GNU General Public License v3.0 or later
+
+
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see https://www.gnu.org/licenses/gpl-3.0.html
+    </string>
+
+    <string name="external_content">External Content</string>
+    <string name="add_folders">Add Folder</string>
+    <string name="percent">%1$d%%</string>
+
+    <string name="overlay_save_scope_title">Save the on-screen controls</string>
+    <string name="overlay_save_scope_message">You changed the on-screen controls. Keep the change only for %1$s, or for every game?</string>
+    <string name="overlay_save_this_game">Only this game</string>
+    <string name="overlay_save_all_games">All games</string>
+    <string name="overlay_discard_changes">Discard changes</string>
+    <string name="overlay_saved_for_game">On-screen controls saved for %1$s</string>
+    <!-- Cheat manager (Atmosphere cheats) -->
+    <string name="cheats">Cheats</string>
+    <string name="cheats_description">Atmosphère cheat codes: add them and switch each one on or off</string>
+    <string name="cheats_title">Cheats · %1$s</string>
+    <string name="cheats_reading">Reading the game…</string>
+    <string name="cheats_no_build_id">Couldn\'t read this game\'s build ID, so cheats can\'t be added for it.</string>
+    <string name="cheats_build_id">Build ID: %1$s. Cheat codes only work on the build they were made for: check that yours are for this one.</string>
+    <string name="cheats_empty">No cheats for this build yet. Use Download, or Add cheats to paste the codes made for build %1$s.</string>
+    <string name="cheats_add">Add cheats</string>
+    <string name="cheats_add_confirm">Add</string>
+    <string name="cheats_add_description">Paste the codes for build %1$s: an Atmosphère cheat file, or the cheats copied from a cheat website, with each name on its own line.</string>
+    <string name="cheats_paste_hint">Paste the cheat codes here</string>
+    <string name="cheats_import_file">Import file</string>
+    <string name="cheats_none_found">No cheat codes found in that text.</string>
+    <string name="cheats_save_failed">Couldn\'t save the cheats.</string>
+    <string name="cheats_too_many">Too many cheats on: the cheat engine runs at most 1024 instructions of them together, and none past that. Turn some off first.</string>
+    <string name="cheats_delete_folder">Delete</string>
+    <string name="cheats_delete_folder_confirm">Delete \"%1$s\" and all its cheats?</string>
+    <string name="cheats_master">%1$s (master code, always on)</string>
+    <string name="cheats_toggle_failed">Couldn\'t save that change.</string>
+    <string name="cheats_loose_files">Loose cheat files (can\'t be switched)</string>
+    <plurals name="cheats_added">
+        <item quantity="one">%d cheat added</item>
+        <item quantity="other">%d cheats added</item>
+    </plurals>
+    <string name="cheats_download">Download</string>
+    <string name="cheats_download_confirm">Download</string>
+    <string name="cheats_download_description">Lemon downloads the cheats for build %1$s from switch-cheats-db (github.com/HamletDuFromage/switch-cheats-db), a database updated every day from gbatemp.net and NX-60FPS-RES-GFX-Cheats. All credit goes to the authors of the codes.\n\nOnly the game\'s ID is sent, to GitHub. The cheats are saved off: turn on the ones you want. Downloading again updates them and keeps your switches.</string>
+    <string name="cheats_downloading">Downloading cheats…</string>
+    <string name="cheats_download_failed">Couldn\'t download the cheats. Check the connection and try again.</string>
+    <string name="cheats_download_not_found">The cheat database has no cheats for this game.</string>
+    <string name="cheats_download_other_versions">The cheat database has cheats for this game, but not for build %1$s. They only work on the version they were made for.</string>
+    <plurals name="cheats_downloaded">
+        <item quantity="one">%d cheat downloaded, new ones off</item>
+        <item quantity="other">%d cheats downloaded, new ones off</item>
+    </plurals>
+
+    <!-- Lemon Online -->
+    <string name="online_title">Lemon Online</string>
+    <string name="online_intro">Play with friends over the internet in any game that has local wireless play. Create a room and share its code, or join one with a code: Lemon Online carries the game\'s local wireless mode over the internet, as if you were all in the same room.</string>
+    <string name="online_nickname">Your name in rooms</string>
+    <string name="online_create_room">Create a room</string>
+    <string name="online_players">Players</string>
+    <string name="online_password_optional">Password (optional)</string>
+    <string name="online_join_with_code">Join with a code</string>
+    <string name="online_room_code">Room code</string>
+    <string name="online_join">Join</string>
+    <string name="online_connecting">Connecting…</string>
+    <string name="online_connected">Connected</string>
+    <string name="online_server">Server (testing)</string>
+    <string name="online_copy_code">Copy the code</string>
+    <string name="online_members">In the room: %1$d of %2$d</string>
+    <string name="online_not_playing">Not playing</string>
+    <string name="online_room_hint">Start the same game on every console and choose its local wireless mode (in Mario Kart 8 Deluxe: Wireless Play, not Online). The game will find the others over the internet. You stay in the room between games.</string>
+    <string name="online_leave">Leave the room</string>
+    <string name="online_allow_cheats">Allow cheats</string>
+    <string name="online_allow_cheats_hint">Off: cheats and the Cheater stay switched off for everyone while they are in the room.</string>
+    <string name="online_cheats_allowed">Cheats are allowed in this room.</string>
+    <string name="online_cheats_blocked">No cheats in this room: yours are switched off while you are in it.</string>
+    <string name="online_cheats_blocked_toast">Cheats are off: your online room does not allow them</string>
+    <string name="online_enable_title">Turn on Lemon Online</string>
+    <string name="online_enable_body">Lemon Online needs no account. This device gets a friend code and a secret key worked out from an identifier that never leaves it. The service keeps only your friend code, a fingerprint of that key, the name you choose and, later on, your friends and the players you block. Nothing is sent until you turn it on, and you can delete it all from this screen at any time.</string>
+    <string name="online_enable_button">Turn on</string>
+    <string name="online_enable_busy">Preparing your identity…</string>
+    <string name="online_privacy_policy">Privacy policy</string>
+    <string name="online_privacy_policy_url">https://lemon-emu.org/privacy.html</string>
+    <string name="online_friend_code">Your friend code</string>
+    <string name="online_copy_friend_code">Copy the friend code</string>
+    <string name="online_friends">Friends (%1$d)</string>
+    <string name="online_friend_wants_you">Wants to be your friend</string>
+    <string name="online_accept">Accept</string>
+    <string name="online_decline">Decline</string>
+    <string name="online_no_friends">No friends yet. Share your friend code, or add someone else\'s below.</string>
+    <string name="online_block">Block</string>
+    <string name="online_remove_friend">Remove friend</string>
+    <string name="online_request_pending">Request sent, waiting for an answer</string>
+    <string name="online_cancel_request">Cancel request</string>
+    <string name="online_add_friend">Add a friend by code</string>
+    <string name="online_send_request">Send request</string>
+    <string name="online_privacy">Privacy</string>
+    <string name="online_appear_offline">Appear offline</string>
+    <string name="online_appear_offline_hint">Your friends see you as offline.</string>
+    <string name="online_hide_game">Hide what I play</string>
+    <string name="online_hide_game_hint">Your friends see you online, but not the game.</string>
+    <string name="online_blocked">Blocked</string>
+    <string name="online_blocked_from_lobby">Blocked from the lobby (their code is not shown)</string>
+    <string name="online_unblock">Unblock</string>
+    <string name="online_playing_title">Playing %1$s</string>
+    <string name="online_playing">Playing</string>
+    <string name="online_state_online">Online</string>
+    <string name="online_state_offline">Offline</string>
+    <string name="online_in_a_room">in a room</string>
+    <string name="online_error_bad_friend_code">A friend code has 12 digits, like LM-1234-5678-9012.</string>
+    <string name="online_error_own_friend_code">That is your own friend code.</string>
+    <string name="online_error_user_not_found">No one has that friend code.</string>
+    <string name="online_error_blocked">You blocked that player. Unblock them first.</string>
+    <string name="online_error_friend_limit">The friends list is full.</string>
+    <string name="online_friend_request_sent">Friend request sent.</string>
+    <string name="online_friend_now_friends">You are friends now.</string>
+    <string name="online_friend_request_from">%1$s wants to be your friend</string>
+    <string name="online_friend_accepted_by">%1$s accepted your friend request</string>
+    <string name="online_invites">Invitations</string>
+    <string name="online_invite_from">%1$s invites you to play %2$s</string>
+    <string name="online_invite_from_room">%1$s invites you to a room</string>
+    <string name="online_invite_open_game">You are in the room. Close this game and open %1$s to play together.</string>
+    <string name="online_invite_game_missing">You are in the room, but %1$s is not in your library: add it to play together.</string>
+    <string name="online_room_now_yours">The host left the room: it is yours now. If you leave it, it closes for everyone.</string>
+    <string name="online_room_handed_over">You were away for a while: the room passed to another player.</string>
+    <string name="online_invite_friends">Invite friends</string>
+    <string name="online_invite">Invite</string>
+    <string name="online_invited">Invited</string>
+    <string name="online_invite_sent">Invitation sent.</string>
+    <string name="online_no_friends_to_invite">Add friends to invite them here.</string>
+    <string name="online_error_not_friends">You can only invite your friends.</string>
+    <string name="online_error_invite_not_found">That invitation has expired.</string>
+    <string name="online_error_room_closed">That room is already closed.</string>
+    <string name="online_public_room">Public room</string>
+    <string name="online_public_room_hint">Listed in the lobby: anyone can join and see your name. Keep it private to play only with people you invite or give the code to.</string>
+    <string name="online_room_name_optional">Room name (optional)</string>
+    <string name="online_room_is_public">Public room: it is listed in the lobby.</string>
+    <string name="online_public_rooms">Public rooms</string>
+    <string name="online_no_public_rooms">No public rooms right now. Create one, or check again in a moment.</string>
+    <string name="online_room_of">%1$s\'s room</string>
+    <string name="online_has_password">password</string>
+    <string name="online_cheats_on_short">cheats on</string>
+    <string name="online_any_game">Any game</string>
+    <string name="online_room_full_short">Full</string>
+    <string name="online_password">Password</string>
+    <string name="online_report">Report</string>
+    <string name="online_report_and_block">Report and block</string>
+    <string name="online_report_confirm">Report %1$s? Reports go to the people who run Lemon Online. When several players report someone, they can\'t host public rooms for a day.</string>
+    <string name="online_reported">Report sent. Thank you.</string>
+    <string name="online_add_as_friend">Add as friend</string>
+    <string name="online_error_too_many_public_rooms">You already have a public room open. Close it first.</string>
+    <string name="online_error_suspended">You can\'t host public rooms for now: several players reported you.</string>
+    <string name="online_your_data">Your Lemon Online data</string>
+    <string name="online_delete_data">Delete my Lemon Online data</string>
+    <string name="online_delete_data_confirm">This deletes your friend code, your name, your friends and your blocks from the service, and closes the rooms you created. Lemon Online stays off until you turn it on again.</string>
+    <string name="online_delete_data_yes">Delete</string>
+    <string name="online_error_unauthorized">Lemon Online didn\'t recognise this device. Try again.</string>
+    <string name="online_error_identity">Your Lemon Online identity couldn\'t be created. Try again.</string>
+    <string name="online_error_network">Lemon Online can\'t be reached. Check your connection.</string>
+    <string name="online_error_room_not_found">No room has that code.</string>
+    <string name="online_error_wrong_password">Wrong password.</string>
+    <string name="online_error_rate_limited">Too many tries. Wait a moment and try again.</string>
+    <string name="online_error_no_capacity">Lemon Online is full right now. Try again in a few minutes.</string>
+    <string name="online_error_service">Lemon Online answered: %1$s</string>
+    <string name="online_error_could_not_connect">The room didn\'t answer. Try again.</string>
+    <string name="online_error_room_full">The room is full.</string>
+    <string name="online_error_lost_connection">The connection to the room was lost.</string>
+    <string name="online_error_removed">You were removed from the room.</string>
+    <string name="online_error_ticket">The room refused the entry. Join again.</string>
+    <string name="online_error_version">This room needs a different version of the app.</string>
+
+    <!-- AI game config -->
+    <string name="ai_config_title">Recommended settings</string>
+    <string name="ai_config_description">Settings suggested for this game on this device</string>
+    <string name="ai_config_undo">Undo the recommended settings</string>
+    <string name="ai_config_undone">Settings put back as they were</string>
+    <string name="ai_config_asking">Asking the Lemon server for this game and device…</string>
+    <string name="ai_config_privacy">Privacy</string>
+    <string name="ai_config_apply">Apply</string>
+    <string name="ai_config_applied">Applied to this game. If it closes while starting, they are undone on their own.</string>
+    <string name="ai_config_experimental">experimental</string>
+    <string name="ai_config_undo_hint">Only this game\'s settings change. You can undo it from the game\'s properties.</string>
+    <string name="ai_config_nothing_to_change">This game\'s settings already match the recommendation.</string>
+    <string name="ai_config_reverted_after_crash">The game closed while starting with the recommended settings, so they were undone. Its settings are as before.</string>
+    <string name="ai_config_network_error">Could not reach the Lemon server. Check the connection and try again.</string>
+    <string name="ai_config_rate_limited">Too many requests right now. Try again in a while.</string>
+    <string name="ai_config_update_app">This version of Lemon is no longer supported for recommendations. Update Lemon.</string>
+    <string name="ai_config_unavailable">Recommendations are not available right now. Try again later.</string>
+    <string name="ai_config_server_error">The server could not answer (%1$s).</string>
+    <string name="ai_config_on">On</string>
+    <string name="ai_config_off">Off</string>
+    <string name="ai_setting_use_multi_core">Multi-core CPU emulation</string>
+    <string name="ai_setting_cpuopt_fastmem">Fastmem (CPU)</string>
+    <string name="ai_setting_cpuopt_fastmem_exclusives">Fastmem for exclusive accesses (CPU)</string>
+    <string name="ai_setting_cpuopt_unsafe_unfuse_fma">Unfuse FMA (unsafe CPU)</string>
+    <string name="ai_setting_cpuopt_unsafe_reduce_fp_error">Faster FRSQRTE and FRECPE (unsafe CPU)</string>
+    <string name="ai_setting_cpuopt_unsafe_ignore_standard_fpcr">Ignore standard FPCR (unsafe CPU)</string>
+    <string name="ai_setting_cpuopt_unsafe_inaccurate_nan">Inaccurate NaN handling (unsafe CPU)</string>
+    <string name="ai_setting_cpuopt_unsafe_fastmem_check">Skip fastmem bounds checks (unsafe CPU)</string>
+    <string name="ai_setting_cpuopt_unsafe_ignore_global_monitor">Ignore global monitor (unsafe CPU)</string>
+    <string name="ai_setting_frame_pacing_mode">Frame pacing target</string>
+    <string name="ai_setting_astc_recompression">ASTC recompression</string>
+    <string name="ai_setting_use_vulkan_driver_pipeline_cache">Driver pipeline cache</string>
+    <string name="ai_setting_use_video_framerate">Present at the video frame rate</string>
+    <string name="ai_setting_barrier_feedback_loops">Barriers on feedback loops</string>
+    <string name="ai_setting_gpu_unswizzle_enabled">Decode 3D textures on the GPU</string>
+    <string name="ai_setting_use_docked_mode">Docked mode</string>
+    <!-- Frontends (ExternalGameActivity) -->
+    <string name="external_game_not_found">That game is not in Lemon\'s library</string>
+    <string name="external_close_game_first">Close the game in Lemon first</string>
+    <string name="external_zip_wrong_game">The file has no save data for %1$s</string>
+    <string name="external_import_saves_title">Replace the save data?</string>
+    <string name="external_import_saves_message">This replaces the save data of %1$s in Lemon with the one in the file. The current save data is lost.</string>
+    <string name="external_replace">Replace</string>
+    <string name="external_no_saves">%1$s has no save data yet</string>
+    <string name="external_export_saves_title">Share the save data?</string>
+    <string name="external_export_saves_message">%1$s asks for a copy of the save data of %2$s.</string>
+    <string name="external_allow">Allow</string>
+    <string name="external_another_app">Another app</string>
+</resources>
