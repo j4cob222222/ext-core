@@ -264,6 +264,23 @@ JNIEXPORT void JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_shutdown(
     g_booted = false;
 }
 
+// The GPU driver of the launcher's Settings (a custom driver such as Turnip), opened through adrenotools as the emulator's own app does it, before boot. Without this call
+// the system's libvulkan.so is used (video_core/vulkan_common/vulkan_library.cpp).
+JNIEXPORT void JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_setGpuDriver(JNIEnv* env, jclass, jstring j_hook, jstring j_dir, jstring j_name) {
+    const auto text = [env](jstring s) {
+        std::string out;
+        if (s) {
+            const char* c = env->GetStringUTFChars(s, nullptr);
+            if (c) {
+                out = c;
+                env->ReleaseStringUTFChars(s, c);
+            }
+        }
+        return out;
+    };
+    EmulationSession::GetInstance().InitializeGpuDriver(text(j_hook), text(j_dir), text(j_name), "");
+}
+
 // The launcher's Settings › Kiwi Core: lines "key=value" (a setting as config.ini stores it: a switch true or false, a choice its number), applied before boot
 // through the registry every setting is in. A line of a setting this library does not have is skipped, so a newer launcher works with an older library.
 // Returns how many settings were set.
