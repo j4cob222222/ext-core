@@ -18,7 +18,16 @@ std::shared_ptr<Common::DynamicLibrary> OpenLibrary(
     LOG_DEBUG(Render_Vulkan, "Looking for a Vulkan library");
 #if defined(__ANDROID__) && defined(ARCHITECTURE_arm64)
     // Android manages its Vulkan driver from the frontend.
-    return context->GetDriverLibrary();
+    auto driver = context ? context->GetDriverLibrary() : nullptr;
+    if (driver && driver->IsOpen()) {
+        return driver;
+    }
+    // A frontend that hands over no driver (the launcher's add-on never does): the phone's own
+    // library. Returning the empty pointer made CreateInstance read through a null reference.
+    LOG_WARNING(Render_Vulkan, "No Vulkan driver from the frontend, opening the system's libvulkan.so");
+    auto system_library = std::make_shared<Common::DynamicLibrary>();
+    void(system_library->Open("libvulkan.so"));
+    return system_library;
 #else
     auto library = std::make_shared<Common::DynamicLibrary>();
 #ifdef __APPLE__
