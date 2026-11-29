@@ -23,6 +23,7 @@
 #include "common/fs/path_util.h"
 #include "common/logging.h"
 #include "common/settings.h"
+#include "jni/android_settings.h"
 #include "core/crypto/key_manager.h"
 #include "input_common/drivers/virtual_gamepad.h"
 #include "input_common/main.h"
@@ -264,6 +265,21 @@ JNIEXPORT void JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_shutdown(
     g_booted = false;
 }
 
+// Quick save and load (the launcher's Save and Load buttons over the title). They wait for a moment the game can be loaded back from, so they are called off the main
+// thread. quickSave: 1 saved, 0 failed, 2 no safe moment, 3 no space; quickLoad: 1 loaded, 0 nothing to load, 2 changed since, 3 no safe moment, 4 game still loading,
+// 5 nothing saved in this run, 6 the game moved past the save; quickSlots: how many saves are kept (also how the launcher asks whether this library has them).
+JNIEXPORT jint JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_quickSave(JNIEnv*, jclass) {
+    return static_cast<jint>(EmulationSession::GetInstance().QuickSaveState());
+}
+
+JNIEXPORT jint JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_quickLoad(JNIEnv*, jclass) {
+    return static_cast<jint>(EmulationSession::GetInstance().QuickLoadState(0));
+}
+
+JNIEXPORT jint JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_quickSlots(JNIEnv*, jclass) {
+    return static_cast<jint>(EmulationSession::GetInstance().QuickSaveSlots().size());
+}
+
 // The GPU driver of the launcher's Settings (a custom driver such as Turnip), opened through adrenotools as the emulator's own app does it, before boot. Without this call
 // the system's libvulkan.so is used (video_core/vulkan_common/vulkan_library.cpp).
 JNIEXPORT void JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_setGpuDriver(JNIEnv* env, jclass, jstring j_hook, jstring j_dir, jstring j_name) {
@@ -306,12 +322,19 @@ JNIEXPORT jint JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_applySett
         if (eq == std::string::npos || eq == 0) {
             continue;
         }
-        const auto found = Settings::values.linkage.by_key.find(line.substr(0, eq));
-        if (found == Settings::values.linkage.by_key.end() || found->second == nullptr) {
-            LOG_WARNING(Frontend, "no setting {}", line.substr(0, eq));
+        const std::string key = line.substr(0, eq);
+        Settings::BasicSetting* setting = nullptr;
+        if (const auto found = Settings::values.linkage.by_key.find(key); found != Settings::values.linkage.by_key.end()) {
+            setting = found->second;
+        } else if (const auto android = AndroidSettings::values.linkage.by_key.find(key);
+                   android != AndroidSettings::values.linkage.by_key.end()) {
+            setting = android->second;   // the launcher-side ones: quick_save_slots, pipeline_worker_count
+        }
+        if (setting == nullptr) {
+            LOG_WARNING(Frontend, "no setting {}", key);
             continue;
         }
-        found->second->LoadString(line.substr(eq + 1));
+        setting->LoadString(line.substr(eq + 1));
         ++applied;
     }
     return applied;
