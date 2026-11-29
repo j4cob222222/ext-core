@@ -22,6 +22,7 @@
 #include "common/fs/fs.h"
 #include "common/fs/path_util.h"
 #include "common/logging.h"
+#include "common/settings.h"
 #include "core/crypto/key_manager.h"
 #include "input_common/drivers/virtual_gamepad.h"
 #include "input_common/main.h"
@@ -261,6 +262,42 @@ JNIEXPORT void JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_shutdown(
         g_thread.join();
     }
     g_booted = false;
+}
+
+// The launcher's Settings › Kiwi Core: lines "key=value" (a setting as config.ini stores it: a switch true or false, a choice its number), applied before boot
+// through the registry every setting is in. A line of a setting this library does not have is skipped, so a newer launcher works with an older library.
+// Returns how many settings were set.
+JNIEXPORT jint JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_applySettings(JNIEnv* env, jclass, jstring j_lines) {
+    if (!j_lines) {
+        return 0;
+    }
+    const char* chars = env->GetStringUTFChars(j_lines, nullptr);
+    const std::string lines = chars ? chars : "";
+    if (chars) {
+        env->ReleaseStringUTFChars(j_lines, chars);
+    }
+    jint applied = 0;
+    std::size_t at = 0;
+    while (at < lines.size()) {
+        std::size_t end = lines.find('\n', at);
+        if (end == std::string::npos) {
+            end = lines.size();
+        }
+        const std::string line = lines.substr(at, end - at);
+        at = end + 1;
+        const auto eq = line.find('=');
+        if (eq == std::string::npos || eq == 0) {
+            continue;
+        }
+        const auto found = Settings::values.linkage.by_key.find(line.substr(0, eq));
+        if (found == Settings::values.linkage.by_key.end() || found->second == nullptr) {
+            LOG_WARNING(Frontend, "no setting {}", line.substr(0, eq));
+            continue;
+        }
+        found->second->LoadString(line.substr(eq + 1));
+        ++applied;
+    }
+    return applied;
 }
 
 // Memory search (the launcher's kiwi.memsearch card): a value scanner over the title's heap, written for this library's own core/memory_search. Older
