@@ -280,6 +280,18 @@ JNIEXPORT jint JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_quickSlot
     return static_cast<jint>(EmulationSession::GetInstance().QuickSaveSlots().size());
 }
 
+// The numbers the launcher's panel shows over the title: {system fps, the game's fps, frame time in seconds, emulation speed}, measured since the last call (call it about once
+// a second). All zero while the title is not running. Also how the launcher asks whether this library has them.
+JNIEXPORT jdoubleArray JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_perfStats(JNIEnv* env, jclass) {
+    jdoubleArray out = env->NewDoubleArray(4);
+    if (out && EmulationSession::GetInstance().IsRunning()) {
+        const auto& r = EmulationSession::GetInstance().PerfStats();
+        const double v[4] = {r.system_fps, r.average_game_fps, r.frametime, r.emulation_speed};
+        env->SetDoubleArrayRegion(out, 0, 4, v);
+    }
+    return out;
+}
+
 // The GPU driver of the launcher's Settings (a custom driver such as Turnip), opened through adrenotools as the emulator's own app does it, before boot. Without this call
 // the system's libvulkan.so is used (video_core/vulkan_common/vulkan_library.cpp).
 JNIEXPORT void JNICALL Java_hernandez_kiwinative_kiwi_plugin_ExtNative_setGpuDriver(JNIEnv* env, jclass, jstring j_hook, jstring j_dir, jstring j_name) {
